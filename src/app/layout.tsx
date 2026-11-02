@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
   title: 'Devashi | AI Software Engineer & Founder, Bashy Limited',
@@ -22,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} bg-dark text-text antialiased`}>
+      <body className="bg-[#050507] text-[#e5e5e5] antialiased font-sans">
         {children}
       </body>
     </html>
