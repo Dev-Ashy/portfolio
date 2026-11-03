@@ -173,7 +173,7 @@ export default function Home() {
 
                 <Reveal delay={0.12}>
                   <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                    Founder of Bashy Limited. I design and build mobile apps,
+                    Founder of Dev-Ashy Limited. I design and build mobile apps,
                     desktop apps, and AI systems for small teams that need to
                     move fast without paying agency prices.
                   </p>
@@ -224,7 +224,7 @@ export default function Home() {
 
                   <dl className="divide-y divide-hairline/70 text-sm">
                     {[
-                      { term: 'Role', detail: 'Founder, Bashy Limited' },
+                      { term: 'Role', detail: 'Founder, Dev-Ashy Limited' },
                       { term: 'Focus', detail: 'Mobile · Desktop · AI' },
                       { term: 'Timeline', detail: '1–4 weeks per build' },
                     ].map((row) => (
@@ -836,7 +836,7 @@ export default function Home() {
                 D
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                Devashi · Bashy Limited
+                Devashi · Dev-Ashy Limited
               </span>
             </div>
 
@@ -864,7 +864,7 @@ export default function Home() {
 
           <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted">
-              © 2026 Ashraf Abdul Razak (Devashi) · Bashy Limited
+              © 2026 Ashraf Abdul Razak (Devashi) · Dev-Ashy Limited
             </p>
             <a
               href="#top"

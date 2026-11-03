@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Devashi — software engineer and founder of Bashy Limited'
+export const alt = 'Devashi — software engineer and founder of Dev-Ashy Limited'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -89,7 +89,7 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ display: 'flex' }}>
-            Founder, Bashy Limited · Mobile · Desktop · AI
+            Founder, Dev-Ashy Limited · Mobile · Desktop · AI
           </div>
           <div style={{ display: 'flex', color: '#f4f2ec' }}>github.com/Dev-Ashy</div>
         </div>

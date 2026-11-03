@@ -27,25 +27,25 @@ const siteUrl = 'https://portfolio-fawn-three-26.vercel.app'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Devashi — Software engineer & founder, Bashy Limited',
+    default: 'Devashi — Software engineer & founder, Dev-Ashy Limited',
     template: '%s · Devashi',
   },
   description:
-    'I build mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited. Open to client work.',
+    'I build mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited. Open to client work.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: siteUrl,
     siteName: 'Devashi',
-    title: 'Devashi — Software engineer & founder, Bashy Limited',
+    title: 'Devashi — Software engineer & founder, Dev-Ashy Limited',
     description:
-      'Mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited.',
+      'Mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Devashi — Software engineer & founder, Bashy Limited',
+    title: 'Devashi — Software engineer & founder, Dev-Ashy Limited',
     description:
-      'Mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited.',
+      'Mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited.',
   },
   robots: { index: true, follow: true },
 }

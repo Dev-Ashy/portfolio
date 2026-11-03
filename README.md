@@ -1,6 +1,6 @@
 # Devashi — Portfolio
 
-Personal portfolio for Ashraf Abdul Razak (Devashi), founder of Bashy Limited.
+Personal portfolio for Ashraf Abdul Razak (Devashi), founder of Dev-Ashy Limited.
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · lucide-react.
 
