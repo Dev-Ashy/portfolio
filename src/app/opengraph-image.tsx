@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Devashi — software engineer and founder of Dev-Ashy Limited'
+export const alt = 'Dev-Ashy — software engineer and founder of Dev-Ashy Limited'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
           >
             D
           </div>
-          Devashi
+          Dev-Ashy
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>

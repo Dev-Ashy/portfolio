@@ -392,7 +392,7 @@ export default function Home() {
                         <span className="size-2 rounded-full bg-paper/20" />
                         <span className="size-2 rounded-full bg-paper/20" />
                         <span className="ml-2 font-mono text-[10px] tracking-wide text-muted">
-                          devashi.com
+                          dev-ashy.com
                         </span>
                       </div>
                       <div className="space-y-2.5 pt-4">
@@ -836,7 +836,7 @@ export default function Home() {
                 D
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                Devashi · Dev-Ashy Limited
+                Dev-Ashy · Dev-Ashy Limited
               </span>
             </div>
 
@@ -864,7 +864,7 @@ export default function Home() {
 
           <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted">
-              © 2026 Ashraf Abdul Razak (Devashi) · Dev-Ashy Limited
+              © 2026 Ashraf Abdul Razak (Dev-Ashy) · Dev-Ashy Limited
             </p>
             <a
               href="#top"
@@ -876,7 +876,7 @@ export default function Home() {
 
           <div aria-hidden="true" className="mt-10 select-none overflow-hidden">
             <span className="block font-serif text-[clamp(3.5rem,14vw,10rem)] leading-none tracking-[-0.03em] text-paper/[0.06]">
-              devashi
+              dev-ashy
             </span>
           </div>
         </div>

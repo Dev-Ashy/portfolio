@@ -51,13 +51,13 @@ export function SiteNav() {
           <a
             href="#top"
             className="group flex items-center gap-2.5"
-            aria-label="Devashi — back to top"
+            aria-label="Dev-Ashy — back to top"
           >
             <span className="flex size-7 items-center justify-center rounded-md bg-accent text-[13px] font-bold text-ink transition-colors group-hover:bg-paper">
               D
             </span>
             <span className="font-mono text-xs tracking-[0.22em] text-paper uppercase">
-              Devashi
+              Dev-Ashy
             </span>
           </a>
 
