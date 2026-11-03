@@ -19,6 +19,7 @@ import {
   services,
   stack,
   TOTAL_PROJECTS,
+  type Project,
 } from '@/lib/content'
 
 const EMAIL = 'meforbello@gmail.com'
@@ -50,6 +51,47 @@ function StatusChip({ status }: { status: string }) {
       ) : null}
       {status}
     </span>
+  )
+}
+
+function ProjectLinks({
+  project,
+  size = 'sm',
+}: {
+  project: Project
+  size?: 'sm' | 'md'
+}) {
+  if (!project.href && !project.repo) return null
+
+  const text = size === 'md' ? 'text-[10px]' : 'text-[9px]'
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1 font-mono ${text} uppercase tracking-[0.12em] text-accent transition-opacity hover:opacity-75`}
+        >
+          Live
+          <ArrowUpRight size={11} aria-hidden="true" />
+          <span className="sr-only">— {project.title}</span>
+        </a>
+      ) : null}
+      {project.repo ? (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1 font-mono ${text} uppercase tracking-[0.12em] text-muted transition-colors hover:text-paper`}
+        >
+          <Github size={11} aria-hidden="true" />
+          Code
+          <span className="sr-only">— {project.title}</span>
+        </a>
+      ) : null}
+    </div>
   )
 }
 
@@ -429,6 +471,7 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
+                      <ProjectLinks project={project} size="md" />
                     </div>
                   </article>
                 </Reveal>
@@ -446,8 +489,7 @@ export default function Home() {
                   </p>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
-                  {projectCounts.defined} defined / {projectCounts.reserved}{' '}
-                  reserved
+                  {projectCounts.defined} of {TOTAL_PROJECTS} defined
                 </span>
               </div>
             </Reveal>
@@ -504,6 +546,7 @@ export default function Home() {
                               </li>
                             ))}
                           </ul>
+                          <ProjectLinks project={project} />
                         </div>
                       </article>
                     </Reveal>
@@ -516,14 +559,13 @@ export default function Home() {
               <p className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                 <span>{projectCounts.shipped} shipped</span>
                 <span className="text-hairline">/</span>
-                <span>{projectCounts.building} in build</span>
-                <span className="text-hairline">/</span>
                 <span>{projectCounts.planned} planned</span>
                 <span className="text-hairline">/</span>
                 <span>{projectCounts.exploring} exploring</span>
                 <span className="text-hairline">/</span>
                 <span className="text-accent">
-                  {TOTAL_PROJECTS} slots on the 2026 list
+                  {projectCounts.defined} of {TOTAL_PROJECTS} roadmap slots
+                  defined
                 </span>
               </p>
             </Reveal>

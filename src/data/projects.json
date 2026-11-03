@@ -1,0 +1,247 @@
+{
+  "totalProjects": 24,
+  "featured": {
+    "slug": "portfolio",
+    "title": "Devashi Portfolio",
+    "category": "Web design",
+    "status": "Shipped",
+    "year": "2026",
+    "summary": "The site you are reading. Hand-built front end, a small type system, motion that respects reduced-motion, and no page-builder weight.",
+    "tags": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    "href": "/"
+  },
+  "clientWork": [
+    {
+      "slug": "trinity-clinic",
+      "title": "Trinity Clinic Website",
+      "category": "Client work",
+      "status": "In development",
+      "year": "2026",
+      "summary": "A clinic website for a client, in build now. Payment lands on delivery.",
+      "tags": ["Client project", "Website", "In build"]
+    },
+    {
+      "slug": "trading-bot",
+      "title": "Gold Scalping Bot",
+      "category": "Personal build",
+      "status": "In development",
+      "year": "2026",
+      "summary": "An automated bot for gold scalping during the London and New York sessions. Python, deployed on a VPS, with entry, exit, stop-loss and position-sizing rules defined in the scope.",
+      "tags": ["Python", "VPS", "London / NY sessions"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-1",
+      "title": "Foundation and quick wins",
+      "window": "Days 1–30",
+      "blurb": "Small, finishable builds that put working software on the board.",
+      "projects": [
+        {
+          "slug": "todo",
+          "title": "To-Do List App",
+          "category": "Product",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Full-stack practice: create, read, update and delete tasks with real state management, plus auth if the scope allows.",
+          "tags": ["CRUD", "State", "Auth"]
+        },
+        {
+          "slug": "calculator",
+          "title": "Calculator",
+          "category": "Utility",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A polished calculator with a clean interface and full keyboard support.",
+          "tags": ["UI", "Keyboard"]
+        },
+        {
+          "slug": "qr-generator",
+          "title": "QR Code Generator",
+          "category": "Utility",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Paste a URL, get a QR code. A small tool that is genuinely useful and quick to ship.",
+          "tags": ["Web tool", "Utility"]
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "title": "Intermediate products",
+      "window": "Days 31–60",
+      "blurb": "Bigger builds with real state, real users, or real-time data.",
+      "projects": [
+        {
+          "slug": "finance",
+          "title": "Personal Finance Tracker",
+          "category": "Finance",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Income and expense tracking with category charts and basic reports. Built for daily use, not a demo.",
+          "tags": ["Charts", "Data modeling"]
+        },
+        {
+          "slug": "chat",
+          "title": "Real-time Chat App",
+          "category": "Communication",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Rooms or one-to-one messaging over WebSockets. Learning real-time by building the thing that makes it hard.",
+          "tags": ["WebSockets", "Real-time"]
+        },
+        {
+          "slug": "algorithm-visualizer",
+          "title": "Algorithm Visualizer",
+          "category": "Education",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Sorting, searching and pathfinding drawn step by step, so the algorithm is visible rather than just described.",
+          "tags": ["Sorting", "Pathfinding"]
+        },
+        {
+          "slug": "editor",
+          "title": "Real-time Markdown Editor",
+          "category": "Product",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A web markdown editor with live preview, in the spirit of Obsidian, with collaboration if the scope holds.",
+          "tags": ["Markdown", "Live preview"]
+        },
+        {
+          "slug": "ai-companion",
+          "title": "AI Chatbot with Memory",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A chatbot with memory and a defined personality. Built as a fun project, with a professional variant kept alongside it.",
+          "tags": ["Memory", "Personality"]
+        },
+        {
+          "slug": "multi-platform-bot",
+          "title": "Multi-platform Chatbot",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "One bot across Discord and Telegram first, with WhatsApp on the list. Several platform APIs behind a single service.",
+          "tags": ["Discord", "Telegram", "WhatsApp"]
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "title": "Systems and deep technical",
+      "window": "Days 61–90",
+      "blurb": "The builds that go under the abstractions and show how the machine works.",
+      "projects": [
+        {
+          "slug": "my-git",
+          "title": "My Own Git",
+          "category": "Systems",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A version-control system from first principles: init, add, commit, log and checkout. Understanding Git by rebuilding it.",
+          "tags": ["CLI", "Version control"]
+        },
+        {
+          "slug": "my-redis",
+          "title": "My Own Redis",
+          "category": "Systems",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "An in-memory key-value store with GET and SET, key expiry, and simple persistence.",
+          "tags": ["GET / SET", "Expiry", "Persistence"]
+        },
+        {
+          "slug": "http-server",
+          "title": "My Own HTTP Server",
+          "category": "Systems",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A web server written at the protocol level: parse requests, serve static files, route paths.",
+          "tags": ["HTTP", "Static files", "Routing"]
+        },
+        {
+          "slug": "bittorrent",
+          "title": "BitTorrent Client",
+          "category": "Networking",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A simplified BitTorrent client. Peer-to-peer transfer and a working download, even if limited.",
+          "tags": ["P2P", "Networking"]
+        },
+        {
+          "slug": "neural-network",
+          "title": "Neural Network from Scratch",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "A neural network written without a framework, then trained on a small dataset to see what the abstractions hide.",
+          "tags": ["Python", "Training"]
+        },
+        {
+          "slug": "code-review",
+          "title": "AI Code Review Assistant",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Give it a diff. It finds bugs and vulnerabilities, grades the change 1–10, flags likely AI-written patterns, and says what to fix first.",
+          "tags": ["LLM", "Git diff", "Scoring"]
+        },
+        {
+          "slug": "system-monitor",
+          "title": "System Monitor + AI Prediction",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Live CPU, RAM, disk and process telemetry, plus a model that predicts trouble and suggests what to do about it.",
+          "tags": ["Telemetry", "Prediction"]
+        },
+        {
+          "slug": "doc-generator",
+          "title": "AI Doc and Script Generator",
+          "category": "AI",
+          "status": "Planned",
+          "year": "2026",
+          "summary": "Generates READMEs and install docs for GitHub repos, plus a helper that writes Python scripts.",
+          "tags": ["README", "Docs", "Python"]
+        }
+      ]
+    },
+    {
+      "id": "backlog",
+      "title": "Backlog",
+      "window": "Scope open",
+      "blurb": "Directions worth keeping, with no promise attached until the scope is written.",
+      "projects": [
+        {
+          "slug": "travel",
+          "title": "Travel System",
+          "category": "Product",
+          "status": "Exploring",
+          "year": "2026",
+          "summary": "A travel planning system. The scope is still being defined, so nothing beyond the direction is promised.",
+          "tags": ["Exploring"]
+        },
+        {
+          "slug": "game",
+          "title": "A Finished Game",
+          "category": "Game",
+          "status": "Exploring",
+          "year": "2026",
+          "summary": "One concrete game, still to be chosen. The goal is a playable build, not an open-ended engine.",
+          "tags": ["Exploring"]
+        },
+        {
+          "slug": "cybersecurity",
+          "title": "Cybersecurity Work",
+          "category": "Security",
+          "status": "Exploring",
+          "year": "2026",
+          "summary": "Security projects to be defined against what Bashy Limited actually needs, not a generic checklist.",
+          "tags": ["Exploring"]
+        }
+      ]
+    }
+  ]
+}
