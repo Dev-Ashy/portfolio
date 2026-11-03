@@ -8,11 +8,14 @@ import {
 import { SiteNav } from '@/components/site-nav'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact-form'
+import { ProjectArt } from '@/components/project-art'
 import {
+  buildPhases,
+  clientWork,
   featuredProject,
   plans,
   processSteps,
-  projects,
+  projectCounts,
   services,
   stack,
   TOTAL_PROJECTS,
@@ -29,6 +32,24 @@ function StatusDot({ tone = 'accent' }: { tone?: 'accent' | 'muted' }) {
         tone === 'accent' ? 'bg-accent' : 'bg-muted'
       }`}
     />
+  )
+}
+
+function StatusChip({ status }: { status: string }) {
+  const tone =
+    status === 'Shipped' || status === 'In development'
+      ? 'border-accent/30 bg-accent/10 text-accent'
+      : status === 'Exploring'
+        ? 'border-dashed text-muted'
+        : ''
+
+  return (
+    <span className={`chip bg-ink/80 backdrop-blur ${tone}`}>
+      {status === 'Shipped' || status === 'In development' ? (
+        <StatusDot />
+      ) : null}
+      {status}
+    </span>
   )
 }
 
@@ -265,17 +286,17 @@ export default function Home() {
             <Reveal>
               <SectionHeading
                 index="01"
-                label="Selected work"
+                label="Work"
                 title={
                   <>
-                    Built, shipping, and{' '}
+                    Shipped, in build, and{' '}
                     <span className="font-serif italic text-accent">
-                      in the lab
+                      on the list
                     </span>
                     .
                   </>
                 }
-                description="A portfolio site, two products in active build, and the AI tools next in the queue."
+                description="One live site, two builds in progress, and the 24-project list behind them. Every status here is the real one."
               />
             </Reveal>
 
@@ -299,7 +320,7 @@ export default function Home() {
                     </p>
 
                     <ul className="mt-5 flex flex-wrap gap-2">
-                      {featuredProject.stack.map((tech) => (
+                      {featuredProject.tags.map((tech) => (
                         <li
                           key={tech}
                           className="rounded-md border border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
@@ -354,57 +375,155 @@ export default function Home() {
               </article>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <ul className="mt-14 border-t border-hairline">
-                {projects.map((project, index) => (
-                  <li key={project.slug} className="border-b border-hairline">
-                    <div className="group grid gap-4 py-6 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6">
-                      <span className="font-mono text-xs text-muted">
-                        {String(index + 2).padStart(2, '0')}
-                      </span>
-                      <div>
-                        <h3 className="text-base font-medium text-paper transition-colors group-hover:text-accent sm:text-lg">
-                          {project.title}
-                        </h3>
-                        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-                          {project.summary}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {project.stack.map((tech) => (
-                            <li
-                              key={tech}
-                              className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted/80"
-                            >
-                              {tech}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <span
-                        className={`chip w-fit ${
-                          project.status === 'In development'
-                            ? 'border-accent/25 text-accent/90'
-                            : ''
-                        }`}
-                      >
-                        {project.status}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            {/* Client and personal builds */}
+            <Reveal delay={0.08}>
+              <div className="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-hairline pt-5">
+                <div>
+                  <h3 className="label text-paper">Client and personal builds</h3>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">
+                    Work that is already moving. These sit outside the 24-project
+                    list.
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                  {clientWork.length} in build
+                </span>
+              </div>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                <span>1 shipped</span>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {clientWork.map((project, index) => (
+                <Reveal key={project.slug} delay={0.05 * index}>
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
+                    <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
+                      <div
+                        aria-hidden="true"
+                        className="grid-bg absolute inset-0 opacity-20"
+                      />
+                      <div className="absolute inset-0 p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                        <ProjectArt slug={project.slug} />
+                      </div>
+                      <span className="absolute left-3 top-3">
+                        <StatusChip status={project.status} />
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="chip">{project.category}</span>
+                        <span className="chip">{project.year}</span>
+                      </div>
+                      <h4 className="mt-5 text-xl tracking-[-0.01em] text-paper transition-colors group-hover:text-accent">
+                        {project.title}
+                      </h4>
+                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+                        {project.summary}
+                      </p>
+                      <ul className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
+                        {project.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted/80"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* The 24-project list */}
+            <Reveal delay={0.08}>
+              <div className="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-hairline pt-5">
+                <div>
+                  <h3 className="label text-paper">The 2026 build list</h3>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">
+                    The 24-project roadmap, grouped the way it is actually being
+                    worked through. Drawings are concepts, not screenshots.
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                  {projectCounts.defined} defined / {projectCounts.reserved}{' '}
+                  reserved
+                </span>
+              </div>
+            </Reveal>
+
+            {buildPhases.map((phase) => (
+              <div key={phase.id} className="mt-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline/70 pt-4">
+                  <h4 className="text-sm text-paper">{phase.title}</h4>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    {phase.window}
+                  </span>
+                </div>
+                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-muted">
+                  {phase.blurb}
+                </p>
+
+                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {phase.projects.map((project, index) => (
+                    <Reveal
+                      key={project.slug}
+                      delay={Math.min(index * 0.04, 0.2)}
+                    >
+                      <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
+                        <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
+                          <div
+                            aria-hidden="true"
+                            className="grid-bg absolute inset-0 opacity-20"
+                          />
+                          <div className="absolute inset-0 p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                            <ProjectArt slug={project.slug} />
+                          </div>
+                          <span className="absolute left-2.5 top-2.5">
+                            <StatusChip status={project.status} />
+                          </span>
+                        </div>
+
+                        <div className="flex flex-1 flex-col p-5">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                            {project.category}
+                          </span>
+                          <h5 className="mt-2 text-[15px] font-medium leading-snug text-paper transition-colors group-hover:text-accent">
+                            {project.title}
+                          </h5>
+                          <p className="mt-2 flex-1 text-[13px] leading-relaxed text-muted">
+                            {project.summary}
+                          </p>
+                          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-hairline pt-3">
+                            {project.tags.map((tag) => (
+                              <li
+                                key={tag}
+                                className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted/75"
+                              >
+                                {tag}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <Reveal delay={0.1}>
+              <p className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>{projectCounts.shipped} shipped</span>
                 <span className="text-hairline">/</span>
-                <span>2 in development</span>
+                <span>{projectCounts.building} in build</span>
                 <span className="text-hairline">/</span>
-                <span>5 planned</span>
+                <span>{projectCounts.planned} planned</span>
+                <span className="text-hairline">/</span>
+                <span>{projectCounts.exploring} exploring</span>
                 <span className="text-hairline">/</span>
                 <span className="text-accent">
-                  {TOTAL_PROJECTS} on the 2026 list
+                  {TOTAL_PROJECTS} slots on the 2026 list
                 </span>
               </p>
             </Reveal>
