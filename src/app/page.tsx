@@ -1,653 +1,725 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import {
-  Mail,
+  ArrowUpRight,
+  Check,
   Github,
-  Link,
-  Code,
-  Layers,
-  Smartphone,
-  Monitor,
-  Brain,
-  Zap,
-  ArrowRight,
-  Play,
+  Mail,
+  Sparkles,
 } from 'lucide-react'
+import { SiteNav } from '@/components/site-nav'
+import { Reveal } from '@/components/reveal'
+import { ContactForm } from '@/components/contact-form'
+import {
+  featuredProject,
+  plans,
+  processSteps,
+  projects,
+  services,
+  stack,
+  TOTAL_PROJECTS,
+} from '@/lib/content'
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] },
-  },
+const EMAIL = 'meforbello@gmail.com'
+const GITHUB = 'https://github.com/Dev-Ashy'
+
+function StatusDot({ tone = 'accent' }: { tone?: 'accent' | 'muted' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`size-1.5 rounded-full ${
+        tone === 'accent' ? 'bg-accent' : 'bg-muted'
+      }`}
+    />
+  )
 }
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.15,
-    },
-  },
+function SectionHeading({
+  index,
+  label,
+  title,
+  description,
+}: {
+  index: string
+  label: string
+  title: React.ReactNode
+  description?: string
+}) {
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-2xl">
+        <p className="label">
+          {index} — {label}
+        </p>
+        <h2 className="mt-4 text-3xl leading-[1.1] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.75rem]">
+          {title}
+        </h2>
+      </div>
+      {description ? (
+        <p className="max-w-sm text-sm leading-relaxed text-muted lg:text-right">
+          {description}
+        </p>
+      ) : null}
+    </div>
+  )
 }
-
-const hoverCard: Variants = {
-  hidden: { opacity: 0, scale: 0.95, y: 10 },
-  visible: { opacity: 1, scale: 1, y: 0 },
-}
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'Portfolio Website',
-    category: 'Web Design',
-    desc: 'Premium scroll-driven landing page with cinematic hero, Framer Motion animations, and high-conversion pricing.',
-    status: 'Live',
-    image: 'https://images.unsplash.com/photo-1460925895917-afaf65ae8544?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 4,
-    title: 'To-Do List App',
-    category: 'Product',
-    desc: 'Full-stack task manager with drag-and-drop reordering, dark mode, and local persistence.',
-    status: 'In Development',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 7,
-    title: 'Calculator',
-    category: 'Utility',
-    desc: 'Keyboard-driven calculator with scientific functions, history, and theme switching.',
-    status: 'In Development',
-    image: 'https://images.unsplash.com/photo-1555072743-d2615224fe0a?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 6,
-    title: 'Personal Finance Tracker',
-    category: 'Finance',
-    desc: 'Income/expense tracking with charts, categories, monthly reports, and CSV export.',
-    status: 'Planned',
-    image: 'https://images.unsplash.com/photo-1650356041843-5f1a0e80c58a?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 9,
-    title: 'Real-time Chat App',
-    category: 'Communication',
-    desc: 'WebSocket-powered chat with rooms, typing indicators, read receipts, and file sharing.',
-    status: 'Planned',
-    image: 'https://images.unsplash.com/photo-1612833683221-28674078594e?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 18,
-    title: 'AI Code Review Assistant',
-    category: 'AI',
-    desc: 'Analyzes code for bugs, vulnerabilities, and AI-written patterns. Grades 1–10 with improvement suggestions.',
-    status: 'Planned',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 19,
-    title: 'System Monitor + AI Prediction',
-    category: 'AI',
-    desc: 'Real-time CPU/RAM/disk monitoring with AI-powered failure prediction and prevention advice.',
-    status: 'Planned',
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-  {
-    id: 21,
-    title: 'AI Document Generator',
-    category: 'AI',
-    desc: 'Auto-generates README, install docs, and Python scripts from natural language prompts.',
-    status: 'Planned',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop',
-    link: '/',
-  },
-]
-
-const TRUST_LOGOS = [
-  { name: 'Amazon', color: '#FF9900' },
-  { name: 'Microsoft', color: '#F25022' },
-  { name: 'IBM', color: '#006699' },
-  { name: 'Google', color: '#4285F4' },
-  { name: 'Anthropic', color: '#D97706' },
-]
-
-const SERVICE_CARDS = [
-  {
-    title: 'Mobile Apps',
-    desc: 'iOS and Android apps built with React Native and Flutter.',
-    icon: Smartphone,
-  },
-  {
-    title: 'Desktop Apps',
-    desc: 'Cross-platform desktop applications with Electron and Tauri.',
-    icon: Monitor,
-  },
-  {
-    title: 'AI Fine-tuning',
-    desc: 'Custom AI models fine-tuned on your data for specific business needs.',
-    icon: Brain,
-  },
-  {
-    title: 'AI Automation',
-    desc: 'Workflows that automate your repetitive tasks — build once, run forever.',
-    icon: Zap,
-  },
-  {
-    title: 'Web Development',
-    desc: 'Modern, fast, SEO-optimized websites with Next.js and Tailwind.',
-    icon: Code,
-  },
-  {
-    title: 'System Design',
-    desc: 'Database architecture, APIs, caching, and scalable infrastructure.',
-    icon: Layers,
-  },
-]
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   return (
-    <div className="min-h-screen bg-[#050507] text-[#e5e5e5] selection:bg-[#00d4ff]/30">
-      {/* Navigation */}
-      <nav
-        className={`fixed top-0 w-full z-50 px-6 py-4 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#050507]/90 backdrop-blur-md border-b border-[#ffffff]/10'
-            : 'bg-transparent'
-        }`}
-      >
-        <div className="container-max flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[#00d4ff] flex items-center justify-center">
-              <span className="text-[#050507] font-bold text-sm">D</span>
-            </div>
-            <span className="font-bold text-xl tracking-tighter">DEVASHI</span>
-          </div>
-          <div className="hidden md:flex gap-8 items-center">
-            <a href="#about" className="text-[#8b8c8f]/80 hover:text-[#e5e5e5] transition-colors text-sm font-medium">
-              About
-            </a>
-            <a href="#work" className="text-[#8b8c8f]/80 hover:text-[#e5e5e5] transition-colors text-sm font-medium">
-              Work
-            </a>
-            <a href="#services" className="text-[#8b8c8f]/80 hover:text-[#e5e5e5] transition-colors text-sm font-medium">
-              Services
-            </a>
-            <a href="#contact" className="bg-[#00d4ff] text-[#050507] hover:bg-[#007a9e] hover:text-[#ffffff] transition-all duration-300 rounded-xl px-6 py-2.5 text-sm font-semibold">
-              Start a Project
-            </a>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen overflow-x-hidden">
+      <SiteNav />
 
-      <main>
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#050507] via-[#0a0a0b] to-[#141415]" />
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-            <motion.div
-              className="absolute top-1/6 left-8 w-[500px] h-[500px] bg-[#00d4ff]/10 rounded-full blur-[120px]"
-              animate={{ x: [0, 80, 0], y: [0, -40, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <motion.div
-              className="absolute bottom-1/4 right-8 w-[600px] h-[600px] bg-[#00d4ff]/5 rounded-full blur-[140px]"
-              animate={{ x: [0, -80, 0], y: [0, 60, 0] }}
-              transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-            />
-          </div>
-          <div className="relative z-10 max-w-5xl text-center">
-            <motion.h1
-              variants={itemVariants}
-              className="text-6xl md:text-8xl font-bold leading-tight mb-8 tracking-tighter"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              I build <br />
-              <span className="text-[#00d4ff]">software that ships</span>
-            </motion.h1>
-            <motion.p
-              variants={itemVariants}
-              className="text-xl md:text-2xl text-[#8b8c8f] mb-10 max-w-2xl mx-auto"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              Founder of Bashy Limited. I build mobile apps, desktop apps, AI systems,
-              and scalable software. Open to client work.
-            </motion.p>
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <a href="#contact" className="bg-[#00d4ff] text-[#050507] hover:bg-[#007a9e] hover:text-[#ffffff] transition-all duration-300 rounded-xl px-8 py-4 text-sm font-semibold flex items-center gap-2">
-                Start a Project <ArrowRight size={16} />
-              </a>
-              <a href="#work" className="border border-[#ffffff]/10 hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/10 transition-all duration-300 rounded-xl px-8 py-4 text-sm font-medium text-[#e5e5e5]">
-                View Work <ArrowRight size={16} />
-              </a>
-            </motion.div>
-          </div>
-        </section>
+      <main id="main">
+        {/* Hero */}
+        <section id="top" className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+            style={{
+              maskImage:
+                'radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-48 left-1/2 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[130px]"
+          />
 
-        {/* Trust Logos */}
-        <section className="border-y border-[#ffffff]/5 bg-[#050507] py-16">
-          <div className="container-max">
-            <div className="flex items-center justify-between gap-8 flex-wrap opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-              {TRUST_LOGOS.map((logo) => (
-                <motion.div
-                  key={logo.name}
-                  variants={hoverCard}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="flex items-center justify-center px-6 py-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-8 h-8 rounded flex items-center justify-center text-xs font-bold tracking-tighter"
-                      style={{ backgroundColor: logo.color, color: '#ffffff' }}
-                    >
-                      {logo.name[0]}
-                    </div>
-                    <span className="text-[#8b8c8f] font-medium text-sm">{logo.name}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="py-24 px-6 lg:py-32 lg:px-12">
-          <div className="container-max">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <motion.div
-                variants={containerVariants}
-                className="relative h-[500px] lg:h-[600px]"
-              >
-                <motion.div
-                  variants={itemVariants}
-                  className="absolute inset-0 bg-[#00d4ff]/20 rounded-[3rem] blur-[100px]"
-                  initial="hidden"
-                  whileInView="visible"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1550684838-f33eab9761b0?q=80&w=1200&auto=format&fit=crop"
-                  alt="Tech workspace"
-                  className="relative z-10 rounded-[2rem] border border-[#ffffff]/10 shadow-2xl object-cover w-full h-full object-center"
-                  loading="lazy"
-                />
-              </motion.div>
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="space-y-8"
-              >
-                <h2 className="text-4xl font-bold leading-tight mb-6">I'm Devashi</h2>
-                <p className="text-[#8b8c8f] leading-relaxed text-lg mb-8">
-                  I'm Ashraf Abdul Razak, known as Devashi. Founder of Bashy
-                  Limited — a solo operation where I build everything myself.
-                </p>
-                <p className="text-[#8b8c8f] leading-relaxed text-lg mb-8">
-                  I create mobile apps, desktop apps, fine-tune AI models, and
-                  build scalable software systems. My goal: help small
-                  businesses and startups get online fast without breaking the
-                  bank.
-                </p>
-                <div className="grid grid-cols-2 gap-6">
-                  {['Mobile Apps', 'Desktop Apps', 'AI Fine-tuning', 'Automation'].map(
-                    (skill, i) => (
-                      <motion.div
-                        key={i}
-                        variants={hoverCard}
-                        initial="hidden"
-                        whileInView="visible"
-                        className="p-6 rounded-[1.5rem] border border-[#ffffff]/10 bg-[#0a0a0b]/50"
-                      >
-                        <div className="text-[#00d4ff] font-semibold mb-2">{skill}</div>
-                        <div className="text-xs text-[#8b8c8f]">Built & shipped</div>
-                      </motion.div>
-                    )
-                  )}
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Services Section */}
-        <section id="services" className="py-24 px-6 lg:py-32 lg:px-12 bg-[#0a0a0b]/30 border-y border-[#ffffff]/5">
-          <div className="container-max">
-            <div className="text-center mb-16">
-              <motion.h2
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="text-4xl font-bold mb-6"
-              >
-                What I build
-              </motion.h2>
-              <motion.p
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="text-[#8b8c8f] max-w-2xl mx-auto"
-              >
-                Mobile, desktop, AI, and automation for businesses that want to
-                move fast.
-              </motion.p>
-            </div>
-            <motion.div
-              variants={containerVariants}
-              className="grid md:grid-cols-3 gap-8"
-            >
-              {SERVICE_CARDS.map((service, i) => (
-                <motion.div
-                  key={service.title}
-                  variants={hoverCard}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="p-8 rounded-[2rem] border border-[#ffffff]/10 bg-[#0a0a0b]/50 hover:border-[#00d4ff]/50 transition-all duration-300 group"
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    className="w-12 h-12 rounded-[1rem] bg-[#00d4ff]/10 flex items-center justify-center text-[#00d4ff] mb-6 group-hover:bg-[#00d4ff] group-hover:text-[#050507]"
-                  >
-                    <service.icon size={22} />
-                  </motion.div>
-                  <h3 className="font-bold text-xl mb-4">{service.title}</h3>
-                  <p className="text-[#8b8c8f] text-sm leading-relaxed">
-                    {service.desc}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Work Section */}
-        <section id="work" className="py-24 px-6 lg:py-32 lg:px-12">
-          <div className="container-max">
-            <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-4">
+          <div className="wrap relative pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
+            <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_0.8fr] lg:gap-16">
               <div>
-                <motion.h2
-                  variants={itemVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="text-4xl font-bold mb-2"
-                >
-                  Selected work
-                </motion.h2>
-                <motion.p
-                  variants={itemVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="text-[#8b8c8f]"
-                >
-                  24 projects planned for 2026. Click to preview.
-                </motion.p>
+                <Reveal>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ink-2/60 px-3 py-1.5">
+                    <span className="relative flex size-1.5">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                      <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+                    </span>
+                    <span className="label text-paper/80">
+                      Available for client work
+                    </span>
+                  </span>
+                </Reveal>
+
+                <Reveal delay={0.06}>
+                  <h1 className="mt-7 text-[clamp(2.75rem,7.6vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-paper">
+                    I build software
+                    <br className="hidden sm:block" /> that{' '}
+                    <span className="font-serif italic text-accent">ships</span>.
+                  </h1>
+                </Reveal>
+
+                <Reveal delay={0.12}>
+                  <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                    Founder of Bashy Limited. I design and build mobile apps,
+                    desktop apps, and AI systems for small teams that need to
+                    move fast without paying agency prices.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={0.18}>
+                  <div className="mt-9 flex flex-wrap items-center gap-3">
+                    <a href="#contact" className="btn btn-accent">
+                      Start a project
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                    <a href="#work" className="btn btn-ghost">
+                      See the work
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={0.24}>
+                  <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {['Solo founder', 'Fixed scope, fixed price', 'Weekly check-ins'].map(
+                      (item) => (
+                        <span
+                          key={item}
+                          className="flex items-center gap-2 text-xs text-muted"
+                        >
+                          <Check
+                            size={13}
+                            className="text-accent"
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </Reveal>
               </div>
-              <motion.a
-                href="#contact"
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="bg-[#00d4ff] text-[#050507] hover:bg-[#007a9e] hover:text-[#ffffff] transition-all duration-300 rounded-xl px-8 py-3 text-sm font-semibold flex items-center gap-2"
-              >
-                Hire Me <ArrowRight size={16} />
-              </motion.a>
-            </div>
-            <motion.div
-              variants={containerVariants}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
-              {PROJECTS.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={hoverCard}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="group relative rounded-[2rem] overflow-hidden border border-[#ffffff]/10 bg-[#0a0a0b]/30 hover:border-[#00d4ff]/30 transition-all duration-300 cursor-pointer"
-                  onClick={() => window.location.href = project.link}
-                >
-                  <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
+
+              <Reveal delay={0.2}>
+                <div className="card overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
+                    <span className="label">Currently</span>
+                    <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-accent">
+                      <StatusDot /> Open
+                    </span>
+                  </div>
+
+                  <dl className="divide-y divide-hairline/70 text-sm">
+                    {[
+                      { term: 'Role', detail: 'Founder, Bashy Limited' },
+                      { term: 'Focus', detail: 'Mobile · Desktop · AI' },
+                      { term: 'Timeline', detail: '1–4 weeks per build' },
+                    ].map((row) => (
+                      <div
+                        key={row.term}
+                        className="flex items-baseline justify-between gap-6 px-5 py-3.5"
+                      >
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                          {row.term}
+                        </dt>
+                        <dd className="text-right text-[13px] text-paper">
+                          {row.detail}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="border-t border-hairline px-5 py-4">
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                        2026 build log
+                      </span>
+                      <span className="font-mono text-[11px] text-paper">
+                        1 / {TOTAL_PROJECTS} shipped
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-hairline">
+                      <div
+                        className="h-full rounded-full bg-accent"
+                        style={{ width: `${(1 / TOTAL_PROJECTS) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="flex items-center justify-between gap-3 border-t border-hairline bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Mail size={14} className="text-accent" aria-hidden="true" />
+                      {EMAIL}
+                    </span>
+                    <ArrowUpRight
+                      size={14}
+                      className="text-muted"
+                      aria-hidden="true"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#00d4ff] flex items-center justify-center text-[#050507] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity delay-100">
-                      {project.status.charAt(0)}
-                    </div>
-                    <div className="absolute bottom-4 left-4 w-8 h-8 rounded-full bg-[#000000]/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity delay-100">
-                      <Play size={14} className="text-[#ffffff]" />
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-[10px] font-bold tracking-tighter text-[#00d4ff] uppercase">
-                        {project.category}
-                      </span>
-                      <span className="text-[10px] font-bold px-2 py-1 rounded border border-[#ffffff]/10 text-[#8b8c8f]">
-                        {project.status}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg mb-3">{project.title}</h3>
-                    <p className="text-[#8b8c8f] text-sm mb-4 line-clamp-3">
-                      {project.desc}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-[#8b8c8f]">View project →</span>
-                      <ArrowRight size={14} className="text-[#8b8c8f]" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-            <motion.div
-              variants={itemVariants}
-              initial="hidden"
-              whileInView="visible"
-              className="text-center mt-16"
-            >
-              <p className="text-[#8b8c8f] text-sm">
-                {PROJECTS.length} of 24 projects shown. More in development.
-              </p>
-            </motion.div>
+                  </a>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </section>
 
-        {/* Pricing Section */}
-        <section className="py-24 px-6 lg:py-32 lg:px-12">
-          <div className="container-max">
-            <div className="text-center mb-16">
-              <motion.h2
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="text-4xl font-bold mb-6"
-              >
-                Simple, honest pricing
-              </motion.h2>
-            </div>
-            <motion.div
-              variants={containerVariants}
-              className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto"
+        {/* Stack marquee */}
+        <section
+          aria-label="Tools and technologies I work with"
+          className="overflow-hidden border-y border-hairline bg-ink-2/40 py-4"
+        >
+          <div className="wrap flex items-center gap-6">
+            <span className="label hidden shrink-0 sm:block">Stack</span>
+            <div
+              className="relative flex-1 overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
+              }}
             >
-              {[
-                {
-                  name: 'Basic',
-                  desc: 'Website + mobile app',
-                  price: '$400–$500',
-                  features: ['Landing page', 'Contact form', 'Mobile app (basic)', '1 week delivery'],
-                  highlight: false,
-                },
-                {
-                  name: 'Complex',
-                  desc: 'Custom features + integrations',
-                  price: '$1,000+',
-                  features: ['Custom backend', 'User auth', 'Payments', 'API integrations', '2–4 weeks'],
-                  highlight: true,
-                },
-                {
-                  name: 'Monthly Support',
-                  desc: 'Ongoing maintenance',
-                  price: '$400/month',
-                  features: ['Bug fixes', 'Updates', 'Monitoring', 'Priority support', 'Cancel anytime'],
-                  highlight: false,
-                },
-              ].map((plan, i) => (
-                <motion.div
-                  key={plan.name}
-                  variants={hoverCard}
-                  initial="hidden"
-                  whileInView="visible"
-                  className={`p-8 rounded-[2rem] border ${plan.highlight ? 'border-[#00d4ff] bg-[#00d4ff]/5' : 'border-[#ffffff]/10 bg-[#0a0a0b]/50'} relative`}
-                >
-                  {plan.highlight && (
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-[#00d4ff] text-[#050507] text-[10px] font-bold px-3 py-1 rounded-full">
-                      Most popular
-                    </div>
-                  )}
-                  <h3 className="font-bold text-xl mb-2">{plan.name}</h3>
-                  <div className="text-3xl font-bold mb-4">{plan.price}</div>
-                  <p className="text-[#8b8c8f] text-sm mb-8">{plan.desc}</p>
-                  <ul className="space-y-4 mb-8">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-center gap-3 text-sm text-[#8b8c8f]">
-                        <div className="w-2 h-2 rounded-full bg-[#00d4ff]" />
-                        {f}
+              <div className="flex w-max animate-marquee">
+                {[0, 1].map((copy) => (
+                  <ul
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex shrink-0 items-center gap-8 pr-8"
+                  >
+                    {stack.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.12em] text-muted"
+                      >
+                        {item}
+                        <Sparkles
+                          size={11}
+                          className="text-accent/70"
+                          aria-hidden="true"
+                        />
                       </li>
                     ))}
                   </ul>
-                  <button className={`w-full py-4 rounded-[1rem] font-semibold transition-all ${
-                    plan.highlight
-                      ? 'bg-[#00d4ff] text-[#050507] hover:bg-[#007a9e]'
-                      : 'border border-[#ffffff]/10 text-[#e5e5e5] hover:bg-[#0a0a0b] hover:text-[#ffffff]'
-                  }`}>
-                    Get started
-                  </button>
-                </motion.div>
-              ))}
-            </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-24 px-6 lg:py-32 lg:px-12">
-          <div className="container-max">
-            <div className="grid lg:grid-cols-2 gap-16">
-              <motion.div
-                variants={containerVariants}
-                className="space-y-8"
-              >
-                <h2 className="text-4xl font-bold">Let's build something.</h2>
-                <p className="text-[#8b8c8f] text-lg max-w-lg">
-                  I'm open to client work — websites, mobile apps, AI integrations,
-                  and automation. Basic projects start at $400.
-                </p>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <Mail className="w-5 h-5 text-[#00d4ff] mt-[3px]" />
-                    <div>
-                      <div className="font-semibold">meforbello@gmail.com</div>
-                      <div className="text-sm text-[#8b8c8f]">Send me a message</div>
+        {/* Work */}
+        <section id="work" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="01"
+                label="Selected work"
+                title={
+                  <>
+                    Built, shipping, and{' '}
+                    <span className="font-serif italic text-accent">
+                      in the lab
+                    </span>
+                    .
+                  </>
+                }
+                description="A portfolio site, two products in active build, and the AI tools next in the queue."
+              />
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <article className="mt-12 grid overflow-hidden rounded-3xl border border-hairline bg-ink-2 lg:grid-cols-[1.05fr_0.95fr]">
+                <div className="flex flex-col justify-between gap-8 p-7 sm:p-9">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="chip border-accent/30 bg-accent/10 text-accent">
+                        <StatusDot /> {featuredProject.status}
+                      </span>
+                      <span className="chip">{featuredProject.category}</span>
+                      <span className="chip">{featuredProject.year}</span>
                     </div>
+
+                    <h3 className="mt-6 text-2xl tracking-[-0.02em] text-paper sm:text-3xl">
+                      {featuredProject.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+                      {featuredProject.summary}
+                    </p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {featuredProject.stack.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-md border border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="flex items-start gap-4">
-                    <Github className="w-5 h-5 text-[#00d4ff] mt-[3px]" />
-                    <div>
-                      <div className="font-semibold">github.com/devashi</div>
-                      <div className="text-sm text-[#8b8c8f]">View my code</div>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <Link className="w-5 h-5 text-[#00d4ff] mt-[3px]" />
-                    <div>
-                      <div className="font-semibold">https://portfolio-fawn-three-26.vercel.app</div>
-                      <div className="text-sm text-[#8b8c8f]">Live portfolio</div>
+
+                  <a href="#top" className="btn btn-ghost w-fit">
+                    View the live site
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="relative min-h-[280px] overflow-hidden border-t border-hairline lg:border-l lg:border-t-0"
+                >
+                  <div className="grid-bg absolute inset-0 opacity-40" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_26%,rgba(214,255,63,0.18),transparent_58%)]" />
+                  <div className="relative flex h-full items-center justify-center p-8">
+                    <div className="w-full max-w-sm rounded-2xl border border-hairline bg-ink/85 p-4 shadow-2xl backdrop-blur">
+                      <div className="flex items-center gap-1.5 border-b border-hairline pb-3">
+                        <span className="size-2 rounded-full bg-paper/20" />
+                        <span className="size-2 rounded-full bg-paper/20" />
+                        <span className="size-2 rounded-full bg-paper/20" />
+                        <span className="ml-2 font-mono text-[10px] tracking-wide text-muted">
+                          devashi.com
+                        </span>
+                      </div>
+                      <div className="space-y-2.5 pt-4">
+                        <div className="h-2.5 w-4/5 rounded-full bg-paper/70" />
+                        <div className="h-2.5 w-3/5 rounded-full bg-paper/25" />
+                        <div className="mt-5 flex gap-2">
+                          <div className="h-7 w-24 rounded-full bg-accent" />
+                          <div className="h-7 w-20 rounded-full border border-hairline" />
+                        </div>
+                        <div className="mt-6 grid grid-cols-3 gap-2">
+                          {[0, 1, 2].map((cell) => (
+                            <div
+                              key={cell}
+                              className="h-16 rounded-lg border border-hairline bg-ink-2"
+                            />
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                className="p-8 rounded-[2rem] border border-[#ffffff]/10 bg-[#0a0a0b]/50"
-              >
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      placeholder="Name"
-                      className="w-full bg-[#050507] border border-[#ffffff]/10 rounded-[1rem] px-4 py-3 text-[#e5e5e5] focus:border-[#00d4ff] focus:outline-none transition-all"
-                    />
-                    <input
-                      type="email"
-                      placeholder="Email"
-                      className="w-full bg-[#050507] border border-[#ffffff]/10 rounded-[1rem] px-4 py-3 text-[#e5e5e5] focus:border-[#00d4ff] focus:outline-none transition-all"
-                    />
+              </article>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <ul className="mt-14 border-t border-hairline">
+                {projects.map((project, index) => (
+                  <li key={project.slug} className="border-b border-hairline">
+                    <div className="group grid gap-4 py-6 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6">
+                      <span className="font-mono text-xs text-muted">
+                        {String(index + 2).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <h3 className="text-base font-medium text-paper transition-colors group-hover:text-accent sm:text-lg">
+                          {project.title}
+                        </h3>
+                        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
+                          {project.summary}
+                        </p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {project.stack.map((tech) => (
+                            <li
+                              key={tech}
+                              className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted/80"
+                            >
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <span
+                        className={`chip w-fit ${
+                          project.status === 'In development'
+                            ? 'border-accent/25 text-accent/90'
+                            : ''
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>1 shipped</span>
+                <span className="text-hairline">/</span>
+                <span>2 in development</span>
+                <span className="text-hairline">/</span>
+                <span>5 planned</span>
+                <span className="text-hairline">/</span>
+                <span className="text-accent">
+                  {TOTAL_PROJECTS} on the 2026 list
+                </span>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="02"
+                label="Services"
+                title={
+                  <>
+                    What I can build{' '}
+                    <span className="font-serif italic text-accent">for you</span>
+                    .
+                  </>
+                }
+                description="One person, end to end. You talk to the person writing the code."
+              />
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+                {services.map((service, index) => (
+                  <div
+                    key={service.title}
+                    className="group bg-ink p-7 transition-colors duration-300 hover:bg-ink-2"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted/40 transition-colors duration-300 group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-10 text-lg text-paper">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {service.description}
+                    </p>
+                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                      {service.deliverable}
+                    </p>
                   </div>
-                  <textarea
-                    rows={4}
-                    placeholder="What are you building?"
-                    className="w-full bg-[#050507] border border-[#ffffff]/10 rounded-[1rem] px-4 py-3 text-[#e5e5e5] focus:border-[#00d4ff] focus:outline-none transition-all"
-                  />
-                  <button className="bg-[#00d4ff] text-[#050507] hover:bg-[#007a9e] hover:text-[#ffffff] transition-all duration-300 rounded-[1rem] px-8 py-4 w-full font-semibold">
-                    Send Message
-                  </button>
-                </form>
-              </motion.div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section id="process" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="03"
+                label="Process"
+                title="Three steps, no surprises."
+                description="You always know what is being built, what it costs, and when it lands."
+              />
+            </Reveal>
+
+            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
+              {processSteps.map((step, index) => (
+                <Reveal key={step.title} delay={0.06 * index}>
+                  <div className="border-t border-hairline pt-6">
+                    <span className="font-serif text-4xl leading-none text-accent">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="mt-4 text-lg text-paper">{step.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
-        <footer className="border-t border-[#ffffff]/10 bg-[#050507] py-16">
-          <div className="container-max flex justify-between items-center">
-            <p className="text-[#8b8c8f] text-sm">
-              © 2026 Devashi (Ashraf Abdul Razak) — Bashy Limited
-            </p>
-            <div className="flex gap-8">
-              <a href="#" className="text-[#8b8c8f] hover:text-[#e5e5e5] transition-colors text-sm">
-                LinkedIn
-              </a>
-              <a href="#" className="text-[#8b8c8f] hover:text-[#e5e5e5] transition-colors text-sm">
-                Twitter
-              </a>
-              <a href="#" className="text-[#8b8c8f] hover:text-[#e5e5e5] transition-colors text-sm">
-                GitHub
-              </a>
+        {/* Pricing */}
+        <section id="pricing" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="04"
+                label="Pricing"
+                title="Simple, honest pricing."
+                description="Fixed scope, fixed price. Half up front, half on delivery."
+              />
+            </Reveal>
+
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {plans.map((plan, index) => (
+                <Reveal key={plan.name} delay={0.06 * index}>
+                  <div
+                    className={`relative flex h-full flex-col rounded-2xl border p-7 ${
+                      plan.highlight
+                        ? 'border-accent/45 bg-accent/[0.045]'
+                        : 'border-hairline bg-ink-2'
+                    }`}
+                  >
+                    {plan.highlight ? (
+                      <span className="absolute right-6 top-6 rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
+                        Best value
+                      </span>
+                    ) : null}
+
+                    <h3 className="text-sm font-medium text-paper">{plan.name}</h3>
+                    <p className="mt-1 text-xs text-muted">{plan.subtitle}</p>
+
+                    <div className="mt-6 flex items-baseline gap-2">
+                      <span className="text-3xl tracking-[-0.02em] text-paper">
+                        {plan.price}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {plan.cadence}
+                      </span>
+                    </div>
+
+                    <ul className="mt-7 flex-1 space-y-3">
+                      {plan.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2.5 text-sm text-muted"
+                        >
+                          <Check
+                            size={14}
+                            className="mt-0.5 shrink-0 text-accent"
+                            aria-hidden="true"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href="#contact"
+                      className={`btn mt-8 w-full ${
+                        plan.highlight ? 'btn-accent' : 'btn-ghost'
+                      }`}
+                    >
+                      Get started
+                    </a>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={0.1}>
+              <p className="mt-8 text-xs leading-relaxed text-muted">
+                Prices are starting points, not ceilings. If your scope needs
+                something different, I will quote it before anything starts.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact">
+          <div className="wrap py-20 lg:py-28">
+            <div className="grid gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
+              <div>
+                <Reveal>
+                  <p className="label">05 — Contact</p>
+                  <h2 className="mt-4 text-3xl leading-[1.1] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.75rem]">
+                    Let&apos;s build{' '}
+                    <span className="font-serif italic text-accent">
+                      something
+                    </span>{' '}
+                    that works.
+                  </h2>
+                  <p className="mt-5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                    Tell me what you are trying to ship. I reply within one
+                    working day, usually with a scope and a price.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={0.08}>
+                  <div className="mt-10 space-y-1">
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Mail size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">{EMAIL}</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href={GITHUB}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Github
+                          size={16}
+                          className="text-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm text-paper">
+                          github.com/Dev-Ashy
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://portfolio-fawn-three-26.vercel.app"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Sparkles
+                          size={16}
+                          className="text-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm text-paper">
+                          Live portfolio
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={0.12}>
+                  <p className="mt-8 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+                    Basic projects start at $400 · Remote worldwide · Async
+                    friendly
+                  </p>
+                </Reveal>
+              </div>
+
+              <Reveal delay={0.1}>
+                <div className="card p-7 sm:p-8">
+                  <ContactForm />
+                </div>
+              </Reveal>
             </div>
           </div>
-        </footer>
+        </section>
       </main>
+
+      <footer className="border-t border-hairline">
+        <div className="wrap pb-10 pt-12">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-7 items-center justify-center rounded-md bg-accent text-[13px] font-bold text-ink">
+                D
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                Devashi · Bashy Limited
+              </span>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap gap-6">
+              {[
+                { href: '#work', label: 'Work' },
+                { href: '#services', label: 'Services' },
+                { href: '#pricing', label: 'Pricing' },
+                { href: GITHUB, label: 'GitHub' },
+                { href: `mailto:${EMAIL}`, label: 'Email' },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  {...(link.href.startsWith('http')
+                    ? { target: '_blank', rel: 'noreferrer noopener' }
+                    : {})}
+                  className="inline-flex items-center py-1.5 text-xs text-muted transition-colors hover:text-paper"
+                >
+                  <span className="link-underline">{link.label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted">
+              © 2026 Ashraf Abdul Razak (Devashi) · Bashy Limited
+            </p>
+            <a
+              href="#top"
+              className="inline-flex w-fit items-center py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-paper"
+            >
+              <span className="link-underline">Back to top</span>
+            </a>
+          </div>
+
+          <div aria-hidden="true" className="mt-10 select-none overflow-hidden">
+            <span className="block font-serif text-[clamp(3.5rem,14vw,10rem)] leading-none tracking-[-0.03em] text-paper/[0.06]">
+              devashi
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

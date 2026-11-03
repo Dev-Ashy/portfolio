@@ -1,25 +1,75 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
+const siteUrl = 'https://portfolio-fawn-three-26.vercel.app'
+
 export const metadata: Metadata = {
-  title: 'Devashi | AI Software Engineer & Founder, Bashy Limited',
-  description: 'I build mobile apps, desktop apps, AI systems, and scalable software. Founder of Bashy Limited. Open to client work.',
-  metadataBase: new URL('https://devashi.vercel.app'),
-  openGraph: {
-    title: 'Devashi | AI Software Engineer & Founder, Bashy Limited',
-    description: 'Building mobile apps, desktop apps, AI systems, and scalable software.',
-    type: 'website',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Devashi — Software engineer & founder, Bashy Limited',
+    template: '%s · Devashi',
   },
+  description:
+    'I build mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited. Open to client work.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: siteUrl,
+    siteName: 'Devashi',
+    title: 'Devashi — Software engineer & founder, Bashy Limited',
+    description:
+      'Mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Devashi — Software engineer & founder, Bashy Limited',
+    description:
+      'Mobile apps, desktop apps, and AI systems that ship. Founder of Bashy Limited.',
+  },
+  robots: { index: true, follow: true },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0a0a0b',
+  colorScheme: 'dark',
 }
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#050507] text-[#e5e5e5] antialiased font-sans">
+    <html
+      lang="en"
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="bg-ink text-paper antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ink"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>
