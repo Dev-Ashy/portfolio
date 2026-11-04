@@ -381,37 +381,10 @@ export default function Home() {
 
                 <div
                   aria-hidden="true"
-                  className="relative min-h-[280px] overflow-hidden border-t border-hairline lg:border-l lg:border-t-0"
+                  className="relative aspect-[5/3] overflow-hidden border-t border-hairline bg-ink lg:aspect-auto lg:min-h-[280px] lg:border-l lg:border-t-0"
                 >
-                  <div className="grid-bg absolute inset-0 opacity-40" />
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_26%,rgba(214,255,63,0.18),transparent_58%)]" />
-                  <div className="relative flex h-full items-center justify-center p-8">
-                    <div className="w-full max-w-sm rounded-2xl border border-hairline bg-ink/85 p-4 shadow-2xl backdrop-blur">
-                      <div className="flex items-center gap-1.5 border-b border-hairline pb-3">
-                        <span className="size-2 rounded-full bg-paper/20" />
-                        <span className="size-2 rounded-full bg-paper/20" />
-                        <span className="size-2 rounded-full bg-paper/20" />
-                        <span className="ml-2 font-mono text-[10px] tracking-wide text-muted">
-                          dev-ashy.com
-                        </span>
-                      </div>
-                      <div className="space-y-2.5 pt-4">
-                        <div className="h-2.5 w-4/5 rounded-full bg-paper/70" />
-                        <div className="h-2.5 w-3/5 rounded-full bg-paper/25" />
-                        <div className="mt-5 flex gap-2">
-                          <div className="h-7 w-24 rounded-full bg-accent" />
-                          <div className="h-7 w-20 rounded-full border border-hairline" />
-                        </div>
-                        <div className="mt-6 grid grid-cols-3 gap-2">
-                          {[0, 1, 2].map((cell) => (
-                            <div
-                              key={cell}
-                              className="h-16 rounded-lg border border-hairline bg-ink-2"
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                  <div className="grain absolute inset-0">
+                    <ProjectArt slug="portfolio" />
                   </div>
                 </div>
               </article>
@@ -438,11 +411,7 @@ export default function Home() {
                 <Reveal key={project.slug} delay={0.05 * index}>
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
                     <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
-                      <div
-                        aria-hidden="true"
-                        className="grid-bg absolute inset-0 opacity-20"
-                      />
-                      <div className="absolute inset-0 p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                      <div className="grain absolute inset-0">
                         <ProjectArt slug={project.slug} />
                       </div>
                       <span className="absolute left-3 top-3">
@@ -485,7 +454,8 @@ export default function Home() {
                   <h3 className="label text-paper">The 2026 build list</h3>
                   <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">
                     The 24-project roadmap, grouped the way it is actually being
-                    worked through. Drawings are concepts, not screenshots.
+                    worked through. Illustrations of the intended build, not
+                    live screenshots.
                   </p>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
@@ -514,11 +484,7 @@ export default function Home() {
                     >
                       <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
                         <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
-                          <div
-                            aria-hidden="true"
-                            className="grid-bg absolute inset-0 opacity-20"
-                          />
-                          <div className="absolute inset-0 p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                          <div className="grain absolute inset-0">
                             <ProjectArt slug={project.slug} />
                           </div>
                           <span className="absolute left-2.5 top-2.5">
