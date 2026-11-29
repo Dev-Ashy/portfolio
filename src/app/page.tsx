@@ -3,8 +3,11 @@ import {
   Check,
   Github,
   Mail,
+  MessageCircle,
   Sparkles,
+  Youtube,
 } from 'lucide-react'
+import Image from 'next/image'
 import { SiteNav } from '@/components/site-nav'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact-form'
@@ -177,6 +180,9 @@ export default function Home() {
                     desktop apps, and AI systems for small teams that need to
                     move fast without paying agency prices.
                   </p>
+                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Building technology for the way forward.
+                  </p>
                 </Reveal>
 
                 <Reveal delay={0.18}>
@@ -222,6 +228,22 @@ export default function Home() {
                     </span>
                   </div>
 
+                  {/* Founder photo */}
+                  <div className="border-b border-hairline px-5 py-6">
+                    <div className="flex items-center justify-center">
+                      <div className="relative size-24 sm:size-28 rounded-xl overflow-hidden bg-ink ring-1 ring-hairline">
+                        <Image
+                          src="/founder.png"
+                          alt="Ashraf Abdurazak Bello — Founder, Dev-Ashy Limited"
+                          fill
+                          className="object-cover"
+                          priority
+                          sizes="(max-width: 640px) 112px, 128px"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
                   <dl className="divide-y divide-hairline/70 text-sm">
                     {[
                       { term: 'Role', detail: 'Founder, Dev-Ashy Limited' },
@@ -259,20 +281,54 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    className="flex items-center justify-between gap-3 border-t border-hairline bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Mail size={14} className="text-accent" aria-hidden="true" />
-                      {EMAIL}
-                    </span>
-                    <ArrowUpRight
-                      size={14}
-                      className="text-muted"
-                      aria-hidden="true"
-                    />
-                  </a>
+                  <div className="divide-y divide-hairline">
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Mail size={14} className="text-accent" aria-hidden="true" />
+                        {EMAIL}
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://wa.me/2349041059110"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <MessageCircle size={14} className="text-accent" aria-hidden="true" />
+                        +234 904 105 9110
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Youtube size={14} className="text-accent" aria-hidden="true" />
+                        YouTube
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -732,6 +788,38 @@ export default function Home() {
                       />
                     </a>
                     <a
+                      href="https://wa.me/2349041059110"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">+234 904 105 9110</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Youtube size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">YouTube</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
                       href={GITHUB}
                       target="_blank"
                       rel="noreferrer noopener"
@@ -813,11 +901,14 @@ export default function Home() {
                 { href: '#pricing', label: 'Pricing' },
                 { href: GITHUB, label: 'GitHub' },
                 { href: `mailto:${EMAIL}`, label: 'Email' },
+                { href: 'https://wa.me/2349041059110', label: 'WhatsApp', external: true },
+                { href: 'https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg', label: 'YouTube', external: true },
+                { href: 'https://dev-ashy-limited.vercel.app/', label: 'Dev-Ashy Limited', external: true },
               ].map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  {...(link.href.startsWith('http')
+                  {...(link.external || link.href.startsWith('http')
                     ? { target: '_blank', rel: 'noreferrer noopener' }
                     : {})}
                   className="inline-flex items-center py-1.5 text-xs text-muted transition-colors hover:text-paper"

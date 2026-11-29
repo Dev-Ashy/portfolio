@@ -22,32 +22,116 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
-const siteUrl = 'https://portfolio-fawn-three-26.vercel.app'
+const siteUrl = 'https://dev-ashy.vercel.app'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Ashraf Abdurazak Bello',
+      alternateName: 'Dev-Ashy',
+      url: siteUrl,
+      sameAs: [
+        'https://github.com/Dev-Ashy',
+        'https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg',
+        'https://wa.me/2349041059110',
+      ],
+      jobTitle: 'Founder, Software Engineer',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Dev-Ashy Limited',
+        url: 'https://dev-ashy-limited.vercel.app/',
+      },
+      knowsAbout: [
+        'Mobile App Development',
+        'Desktop App Development',
+        'AI Systems',
+        'Software Engineering',
+        'React Native',
+        'Expo',
+        'Flutter',
+        'Tauri',
+        'Electron',
+        'Python',
+        'PyTorch',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      url: siteUrl,
+      name: 'Dev-Ashy Portfolio',
+      publisher: {
+        '@type': 'Person',
+        name: 'Ashraf Abdurazak Bello',
+      },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${siteUrl}/?s={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'ProfessionalService',
+      name: 'Dev-Ashy Limited',
+      url: 'https://dev-ashy-limited.vercel.app/',
+      founder: {
+        '@type': 'Person',
+        name: 'Ashraf Abdurazak Bello',
+      },
+      areaServed: 'Worldwide',
+      serviceType: [
+        'Web Development',
+        'Mobile App Development',
+        'Desktop App Development',
+        'AI Fine-tuning',
+        'AI Automation',
+        'System Design',
+      ],
+      priceRange: '$400–$1000+',
+    },
+  ],
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Dev-Ashy — Software engineer & founder, Dev-Ashy Limited',
+    default: 'Dev-Ashy — Software Engineer & Founder | Dev-Ashy Limited',
     template: '%s · Dev-Ashy',
   },
   description:
-    'I build mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited. Open to client work.',
+    'Ashraf Abdurazak Bello (Dev-Ashy) — Founder of Dev-Ashy Limited. I build mobile apps, desktop apps, and AI systems that ship. Open for client work worldwide.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: siteUrl,
     siteName: 'Dev-Ashy',
-    title: 'Dev-Ashy — Software engineer & founder, Dev-Ashy Limited',
+    title: 'Dev-Ashy — Software Engineer & Founder | Dev-Ashy Limited',
     description:
-      'Mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited.',
+      'Ashraf Abdurazak Bello (Dev-Ashy) — Founder of Dev-Ashy Limited. Mobile apps, desktop apps, and AI systems that ship.',
+    images: [
+      {
+        url: '/founder.png',
+        width: 800,
+        height: 800,
+        alt: 'Ashraf Abdurazak Bello — Founder, Dev-Ashy Limited',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dev-Ashy — Software engineer & founder, Dev-Ashy Limited',
+    title: 'Dev-Ashy — Software Engineer & Founder | Dev-Ashy Limited',
     description:
-      'Mobile apps, desktop apps, and AI systems that ship. Founder of Dev-Ashy Limited.',
+      'Ashraf Abdurazak Bello (Dev-Ashy) — Founder of Dev-Ashy Limited. Mobile apps, desktop apps, and AI systems that ship.',
+    images: ['/founder.png'],
   },
   robots: { index: true, follow: true },
+  other: {
+    'script:ld+json': JSON.stringify(jsonLd),
+  },
 }
 
 export const viewport: Viewport = {
