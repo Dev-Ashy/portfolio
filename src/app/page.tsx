@@ -820,6 +820,70 @@ export default function Home() {
                       />
                     </a>
                     <a
+                      href="https://www.instagram.com/dev_ashy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Instagram size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">Instagram</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/dev-ashy-369bbb416"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Linkedin size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">LinkedIn</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://reddit.com/user/Dev_Ashy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Reddit size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">Reddit</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://snapchat.com/add/dev-ashy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Snapchat size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">Snapchat</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
                       href={GITHUB}
                       target="_blank"
                       rel="noreferrer noopener"
@@ -904,6 +968,10 @@ export default function Home() {
                 { href: 'https://wa.me/2349041059110', label: 'WhatsApp', external: true },
                 { href: 'https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg', label: 'YouTube', external: true },
                 { href: 'https://dev-ashy-limited.vercel.app/', label: 'Dev-Ashy Limited', external: true },
+                { href: 'https://www.instagram.com/dev_ashy/', label: 'Instagram', external: true },
+                { href: 'https://linkedin.com/in/dev-ashy-369bbb416', label: 'LinkedIn', external: true },
+                { href: 'https://reddit.com/user/Dev_Ashy', label: 'Reddit', external: true },
+                { href: 'https://snapchat.com/add/dev-ashy', label: 'Snapchat', external: true },
               ].map((link) => (
                 <a
                   key={link.label}

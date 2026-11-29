@@ -1,0 +1,943 @@
+import {
+  ArrowUpRight,
+  Check,
+  Github,
+  Mail,
+  MessageCircle,
+  Sparkles,
+  Youtube,
+} from 'lucide-react'
+import Image from 'next/image'
+import { SiteNav } from '@/components/site-nav'
+import { Reveal } from '@/components/reveal'
+import { ContactForm } from '@/components/contact-form'
+import { ProjectArt } from '@/components/project-art'
+import {
+  buildPhases,
+  clientWork,
+  featuredProject,
+  plans,
+  processSteps,
+  projectCounts,
+  services,
+  stack,
+  TOTAL_PROJECTS,
+  type Project,
+} from '@/lib/content'
+
+const EMAIL = 'meforbello@gmail.com'
+const GITHUB = 'https://github.com/Dev-Ashy'
+
+function StatusDot({ tone = 'accent' }: { tone?: 'accent' | 'muted' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`size-1.5 rounded-full ${
+        tone === 'accent' ? 'bg-accent' : 'bg-muted'
+      }`}
+    />
+  )
+}
+
+function StatusChip({ status }: { status: string }) {
+  const tone =
+    status === 'Shipped' || status === 'In development'
+      ? 'border-accent/30 bg-accent/10 text-accent'
+      : status === 'Exploring'
+        ? 'border-dashed text-muted'
+        : ''
+
+  return (
+    <span className={`chip bg-ink/80 backdrop-blur ${tone}`}>
+      {status === 'Shipped' || status === 'In development' ? (
+        <StatusDot />
+      ) : null}
+      {status}
+    </span>
+  )
+}
+
+function ProjectLinks({
+  project,
+  size = 'sm',
+}: {
+  project: Project
+  size?: 'sm' | 'md'
+}) {
+  if (!project.href && !project.repo) return null
+
+  const text = size === 'md' ? 'text-[10px]' : 'text-[9px]'
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1 font-mono ${text} uppercase tracking-[0.12em] text-accent transition-opacity hover:opacity-75`}
+        >
+          Live
+          <ArrowUpRight size={11} aria-hidden="true" />
+          <span className="sr-only">— {project.title}</span>
+        </a>
+      ) : null}
+      {project.repo ? (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1 font-mono ${text} uppercase tracking-[0.12em] text-muted transition-colors hover:text-paper`}
+        >
+          <Github size={11} aria-hidden="true" />
+          Code
+          <span className="sr-only">— {project.title}</span>
+        </a>
+      ) : null}
+    </div>
+  )
+}
+
+function SectionHeading({
+  index,
+  label,
+  title,
+  description,
+}: {
+  index: string
+  label: string
+  title: React.ReactNode
+  description?: string
+}) {
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-2xl">
+        <p className="label">
+          {index} — {label}
+        </p>
+        <h2 className="mt-4 text-3xl leading-[1.1] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.75rem]">
+          {title}
+        </h2>
+      </div>
+      {description ? (
+        <p className="max-w-sm text-sm leading-relaxed text-muted lg:text-right">
+          {description}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen overflow-x-hidden">
+      <SiteNav />
+
+      <main id="main">
+        {/* Hero */}
+        <section id="top" className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+            style={{
+              maskImage:
+                'radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-48 left-1/2 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[130px]"
+          />
+
+          <div className="wrap relative pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
+            <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_0.8fr] lg:gap-16">
+              <div>
+                <Reveal>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ink-2/60 px-3 py-1.5">
+                    <span className="relative flex size-1.5">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                      <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+                    </span>
+                    <span className="label text-paper/80">
+                      Available for client work
+                    </span>
+                  </span>
+                </Reveal>
+
+                <Reveal delay={0.06}>
+                  <h1 className="mt-7 text-[clamp(2.75rem,7.6vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-paper">
+                    I build software
+                    <br className="hidden sm:block" /> that{' '}
+                    <span className="font-serif italic text-accent">ships</span>.
+                  </h1>
+                </Reveal>
+
+                <Reveal delay={0.12}>
+                  <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                    Founder of Dev-Ashy Limited. I design and build mobile apps,
+                    desktop apps, and AI systems for small teams that need to
+                    move fast without paying agency prices.
+                  </p>
+                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    Building technology for the way forward.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={0.18}>
+                  <div className="mt-9 flex flex-wrap items-center gap-3">
+                    <a href="#contact" className="btn btn-accent">
+                      Start a project
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                    <a href="#work" className="btn btn-ghost">
+                      See the work
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={0.24}>
+                  <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {['Solo founder', 'Fixed scope, fixed price', 'Weekly check-ins'].map(
+                      (item) => (
+                        <span
+                          key={item}
+                          className="flex items-center gap-2 text-xs text-muted"
+                        >
+                          <Check
+                            size={13}
+                            className="text-accent"
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </Reveal>
+              </div>
+
+              <Reveal delay={0.2}>
+                <div className="card overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
+                    <span className="label">Currently</span>
+                    <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-accent">
+                      <StatusDot /> Open
+                    </span>
+                  </div>
+
+                  {/* Founder photo */}
+                  <div className="border-b border-hairline px-5 py-6">
+                    <div className="flex items-center justify-center">
+                      <div className="relative size-24 sm:size-28 rounded-xl overflow-hidden bg-ink ring-1 ring-hairline">
+                        <Image
+                          src="/founder.png"
+                          alt="Ashraf Abdurazak Bello — Founder, Dev-Ashy Limited"
+                          fill
+                          className="object-cover"
+                          priority
+                          sizes="(max-width: 640px) 112px, 128px"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <dl className="divide-y divide-hairline/70 text-sm">
+                    {[
+                      { term: 'Role', detail: 'Founder, Dev-Ashy Limited' },
+                      { term: 'Focus', detail: 'Mobile · Desktop · AI' },
+                      { term: 'Timeline', detail: '1–4 weeks per build' },
+                    ].map((row) => (
+                      <div
+                        key={row.term}
+                        className="flex items-baseline justify-between gap-6 px-5 py-3.5"
+                      >
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                          {row.term}
+                        </dt>
+                        <dd className="text-right text-[13px] text-paper">
+                          {row.detail}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="border-t border-hairline px-5 py-4">
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                        2026 build log
+                      </span>
+                      <span className="font-mono text-[11px] text-paper">
+                        1 / {TOTAL_PROJECTS} shipped
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-hairline">
+                      <div
+                        className="h-full rounded-full bg-accent"
+                        style={{ width: `${(1 / TOTAL_PROJECTS) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="divide-y divide-hairline">
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Mail size={14} className="text-accent" aria-hidden="true" />
+                        {EMAIL}
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://wa.me/2349041059110"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <MessageCircle size={14} className="text-accent" aria-hidden="true" />
+                        +234 904 105 9110
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 bg-ink/40 px-5 py-3.5 text-[13px] text-paper transition-colors hover:bg-accent/10"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Youtube size={14} className="text-accent" aria-hidden="true" />
+                        YouTube
+                      </span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Stack marquee */}
+        <section
+          aria-label="Tools and technologies I work with"
+          className="overflow-hidden border-y border-hairline bg-ink-2/40 py-4"
+        >
+          <div className="wrap flex items-center gap-6">
+            <span className="label hidden shrink-0 sm:block">Stack</span>
+            <div
+              className="relative flex-1 overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
+              }}
+            >
+              <div className="flex w-max animate-marquee">
+                {[0, 1].map((copy) => (
+                  <ul
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex shrink-0 items-center gap-8 pr-8"
+                  >
+                    {stack.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.12em] text-muted"
+                      >
+                        {item}
+                        <Sparkles
+                          size={11}
+                          className="text-accent/70"
+                          aria-hidden="true"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Work */}
+        <section id="work" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="01"
+                label="Work"
+                title={
+                  <>
+                    Shipped, in build, and{' '}
+                    <span className="font-serif italic text-accent">
+                      on the list
+                    </span>
+                    .
+                  </>
+                }
+                description="One live site, two builds in progress, and the 24-project list behind them. Every status here is the real one."
+              />
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <article className="mt-12 grid overflow-hidden rounded-3xl border border-hairline bg-ink-2 lg:grid-cols-[1.05fr_0.95fr]">
+                <div className="flex flex-col justify-between gap-8 p-7 sm:p-9">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="chip border-accent/30 bg-accent/10 text-accent">
+                        <StatusDot /> {featuredProject.status}
+                      </span>
+                      <span className="chip">{featuredProject.category}</span>
+                      <span className="chip">{featuredProject.year}</span>
+                    </div>
+
+                    <h3 className="mt-6 text-2xl tracking-[-0.02em] text-paper sm:text-3xl">
+                      {featuredProject.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+                      {featuredProject.summary}
+                    </p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {featuredProject.tags.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-md border border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a href="#top" className="btn btn-ghost w-fit">
+                    View the live site
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="relative aspect-[5/3] overflow-hidden border-t border-hairline bg-ink lg:aspect-auto lg:min-h-[280px] lg:border-l lg:border-t-0"
+                >
+                  <div className="grain absolute inset-0">
+                    <ProjectArt slug="portfolio" />
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+
+            {/* Client and personal builds */}
+            <Reveal delay={0.08}>
+              <div className="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-hairline pt-5">
+                <div>
+                  <h3 className="label text-paper">Client and personal builds</h3>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">
+                    Work that is already moving. These sit outside the 24-project
+                    list.
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                  {clientWork.length} in build
+                </span>
+              </div>
+            </Reveal>
+
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {clientWork.map((project, index) => (
+                <Reveal key={project.slug} delay={0.05 * index}>
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
+                    <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
+                      <div className="grain absolute inset-0">
+                        <ProjectArt slug={project.slug} />
+                      </div>
+                      <span className="absolute left-3 top-3">
+                        <StatusChip status={project.status} />
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="chip">{project.category}</span>
+                        <span className="chip">{project.year}</span>
+                      </div>
+                      <h4 className="mt-5 text-xl tracking-[-0.01em] text-paper transition-colors group-hover:text-accent">
+                        {project.title}
+                      </h4>
+                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+                        {project.summary}
+                      </p>
+                      <ul className="mt-5 flex flex-wrap gap-2 border-t border-hairline pt-4">
+                        {project.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted/80"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                      <ProjectLinks project={project} size="md" />
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* The 24-project list */}
+            <Reveal delay={0.08}>
+              <div className="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-hairline pt-5">
+                <div>
+                  <h3 className="label text-paper">The 2026 build list</h3>
+                  <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">
+                    The 24-project roadmap, grouped the way it is actually being
+                    worked through. Illustrations of the intended build, not
+                    live screenshots.
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                  {projectCounts.defined} of {TOTAL_PROJECTS} defined
+                </span>
+              </div>
+            </Reveal>
+
+            {buildPhases.map((phase) => (
+              <div key={phase.id} className="mt-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline/70 pt-4">
+                  <h4 className="text-sm text-paper">{phase.title}</h4>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    {phase.window}
+                  </span>
+                </div>
+                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-muted">
+                  {phase.blurb}
+                </p>
+
+                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {phase.projects.map((project, index) => (
+                    <Reveal
+                      key={project.slug}
+                      delay={Math.min(index * 0.04, 0.2)}
+                    >
+                      <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-ink-2 transition-colors duration-300 hover:border-accent/30">
+                        <div className="relative aspect-[5/3] overflow-hidden border-b border-hairline bg-ink">
+                          <div className="grain absolute inset-0">
+                            <ProjectArt slug={project.slug} />
+                          </div>
+                          <span className="absolute left-2.5 top-2.5">
+                            <StatusChip status={project.status} />
+                          </span>
+                        </div>
+
+                        <div className="flex flex-1 flex-col p-5">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                            {project.category}
+                          </span>
+                          <h5 className="mt-2 text-[15px] font-medium leading-snug text-paper transition-colors group-hover:text-accent">
+                            {project.title}
+                          </h5>
+                          <p className="mt-2 flex-1 text-[13px] leading-relaxed text-muted">
+                            {project.summary}
+                          </p>
+                          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-hairline pt-3">
+                            {project.tags.map((tag) => (
+                              <li
+                                key={tag}
+                                className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted/75"
+                              >
+                                {tag}
+                              </li>
+                            ))}
+                          </ul>
+                          <ProjectLinks project={project} />
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <Reveal delay={0.1}>
+              <p className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span>{projectCounts.shipped} shipped</span>
+                <span className="text-hairline">/</span>
+                <span>{projectCounts.planned} planned</span>
+                <span className="text-hairline">/</span>
+                <span>{projectCounts.exploring} exploring</span>
+                <span className="text-hairline">/</span>
+                <span className="text-accent">
+                  {projectCounts.defined} of {TOTAL_PROJECTS} roadmap slots
+                  defined
+                </span>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="02"
+                label="Services"
+                title={
+                  <>
+                    What I can build{' '}
+                    <span className="font-serif italic text-accent">for you</span>
+                    .
+                  </>
+                }
+                description="One person, end to end. You talk to the person writing the code."
+              />
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+                {services.map((service, index) => (
+                  <div
+                    key={service.title}
+                    className="group bg-ink p-7 transition-colors duration-300 hover:bg-ink-2"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted/40 transition-colors duration-300 group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-10 text-lg text-paper">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {service.description}
+                    </p>
+                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                      {service.deliverable}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section id="process" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="03"
+                label="Process"
+                title="Three steps, no surprises."
+                description="You always know what is being built, what it costs, and when it lands."
+              />
+            </Reveal>
+
+            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
+              {processSteps.map((step, index) => (
+                <Reveal key={step.title} delay={0.06 * index}>
+                  <div className="border-t border-hairline pt-6">
+                    <span className="font-serif text-4xl leading-none text-accent">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="mt-4 text-lg text-paper">{step.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                index="04"
+                label="Pricing"
+                title="Simple, honest pricing."
+                description="Fixed scope, fixed price. Half up front, half on delivery."
+              />
+            </Reveal>
+
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {plans.map((plan, index) => (
+                <Reveal key={plan.name} delay={0.06 * index}>
+                  <div
+                    className={`relative flex h-full flex-col rounded-2xl border p-7 ${
+                      plan.highlight
+                        ? 'border-accent/45 bg-accent/[0.045]'
+                        : 'border-hairline bg-ink-2'
+                    }`}
+                  >
+                    {plan.highlight ? (
+                      <span className="absolute right-6 top-6 rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
+                        Best value
+                      </span>
+                    ) : null}
+
+                    <h3 className="text-sm font-medium text-paper">{plan.name}</h3>
+                    <p className="mt-1 text-xs text-muted">{plan.subtitle}</p>
+
+                    <div className="mt-6 flex items-baseline gap-2">
+                      <span className="text-3xl tracking-[-0.02em] text-paper">
+                        {plan.price}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {plan.cadence}
+                      </span>
+                    </div>
+
+                    <ul className="mt-7 flex-1 space-y-3">
+                      {plan.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2.5 text-sm text-muted"
+                        >
+                          <Check
+                            size={14}
+                            className="mt-0.5 shrink-0 text-accent"
+                            aria-hidden="true"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href="#contact"
+                      className={`btn mt-8 w-full ${
+                        plan.highlight ? 'btn-accent' : 'btn-ghost'
+                      }`}
+                    >
+                      Get started
+                    </a>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={0.1}>
+              <p className="mt-8 text-xs leading-relaxed text-muted">
+                Prices are starting points, not ceilings. If your scope needs
+                something different, I will quote it before anything starts.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact">
+          <div className="wrap py-20 lg:py-28">
+            <div className="grid gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
+              <div>
+                <Reveal>
+                  <p className="label">05 — Contact</p>
+                  <h2 className="mt-4 text-3xl leading-[1.1] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.75rem]">
+                    Let&apos;s build{' '}
+                    <span className="font-serif italic text-accent">
+                      something
+                    </span>{' '}
+                    that works.
+                  </h2>
+                  <p className="mt-5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                    Tell me what you are trying to ship. I reply within one
+                    working day, usually with a scope and a price.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={0.08}>
+                  <div className="mt-10 space-y-1">
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Mail size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">{EMAIL}</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://wa.me/2349041059110"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">+234 904 105 9110</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Youtube size={16} className="text-accent" aria-hidden="true" />
+                        <span className="text-sm text-paper">YouTube</span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href={GITHUB}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Github
+                          size={16}
+                          className="text-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm text-paper">
+                          github.com/Dev-Ashy
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href="https://portfolio-fawn-three-26.vercel.app"
+                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Sparkles
+                          size={16}
+                          className="text-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm text-paper">
+                          Live portfolio
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-muted transition-colors group-hover:text-accent"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={0.12}>
+                  <p className="mt-8 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+                    Basic projects start at $400 · Remote worldwide · Async
+                    friendly
+                  </p>
+                </Reveal>
+              </div>
+
+              <Reveal delay={0.1}>
+                <div className="card p-7 sm:p-8">
+                  <ContactForm />
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-hairline">
+        <div className="wrap pb-10 pt-12">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-7 items-center justify-center rounded-md bg-accent text-[13px] font-bold text-ink">
+                D
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                Dev-Ashy · Dev-Ashy Limited
+              </span>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap gap-6">
+              {[
+                { href: '#work', label: 'Work' },
+                { href: '#services', label: 'Services' },
+                { href: '#pricing', label: 'Pricing' },
+                { href: GITHUB, label: 'GitHub' },
+                { href: `mailto:${EMAIL}`, label: 'Email' },
+                { href: 'https://wa.me/2349041059110', label: 'WhatsApp', external: true },
+                { href: 'https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg', label: 'YouTube', external: true },
+                { href: 'https://dev-ashy-limited.vercel.app/', label: 'Dev-Ashy Limited', external: true },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  {...(link.external || link.href.startsWith('http')
+                    ? { target: '_blank', rel: 'noreferrer noopener' }
+                    : {})}
+                  className="inline-flex items-center py-1.5 text-xs text-muted transition-colors hover:text-paper"
+                >
+                  <span className="link-underline">{link.label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted">
+              © 2026 Ashraf Abdul Razak (Dev-Ashy) · Dev-Ashy Limited
+            </p>
+            <a
+              href="#top"
+              className="inline-flex w-fit items-center py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-paper"
+            >
+              <span className="link-underline">Back to top</span>
+            </a>
+          </div>
+
+          <div aria-hidden="true" className="mt-10 select-none overflow-hidden">
+            <span className="block font-serif text-[clamp(3.5rem,14vw,10rem)] leading-none tracking-[-0.03em] text-paper/[0.06]">
+              dev-ashy
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
