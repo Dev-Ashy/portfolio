@@ -2,8 +2,12 @@ import {
   ArrowUpRight,
   Check,
   Github,
+  Instagram,
+  Linkedin,
   Mail,
   MessageCircle,
+  Reddit,
+  Snapchat,
   Sparkles,
   Youtube,
 } from 'lucide-react'
@@ -858,7 +862,7 @@ export default function Home() {
                       className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
                     >
                       <span className="flex items-center gap-3">
-                        <Reddit size={16} className="text-accent" aria-hidden="true" />
+                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
                         <span className="text-sm text-paper">Reddit</span>
                       </span>
                       <ArrowUpRight
@@ -874,7 +878,7 @@ export default function Home() {
                       className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
                     >
                       <span className="flex items-center gap-3">
-                        <Snapchat size={16} className="text-accent" aria-hidden="true" />
+                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
                         <span className="text-sm text-paper">Snapchat</span>
                       </span>
                       <ArrowUpRight
