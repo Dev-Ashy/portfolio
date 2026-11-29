@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://dev-ashy.vercel.app'
+  const baseUrl = 'https://portfolio-fawn-three-26.vercel.app'
 
   return [
     {

@@ -22,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
-const siteUrl = 'https://dev-ashy.vercel.app'
+const siteUrl = 'https://portfolio-fawn-three-26.vercel.app'
 
 const jsonLd = {
   '@context': 'https://schema.org',
