@@ -17,9 +17,17 @@ import {
   FileCode2,
   Layers,
   Terminal,
+  SlidersHorizontal,
+  Zap,
+  Play,
+  Square,
+  Minus,
+  Plus,
+  RotateCcw,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useState } from 'react'
 import { SiteNav } from '@/components/site-nav'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact-form'
@@ -137,6 +145,214 @@ function SectionHeading({
           {description}
         </p>
       ) : null}
+    </div>
+  )
+}
+
+function MotionPresetDemo() {
+  const [preset, setPreset] = useState(0)
+  const presets = [
+    { name: 'Standard', curve: [0.16, 1, 0.3, 1] },
+    { name: 'Snappy', curve: [0.2, 0, 0.2, 1] },
+    { name: 'Expressive', curve: [0.34, 1.56, 0.64, 1] },
+    { name: 'Spring', curve: [0.68, -0.55, 0.27, 1.55] },
+  ]
+
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2 overflow-x-auto pb-2">
+        {presets.map((p, i) => (
+          <button
+            key={p.name}
+            onClick={() => setPreset(i)}
+            className={`shrink-0 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-all ${
+              preset === i ? 'bg-accent text-ink' : 'border border-hairline text-muted hover:text-paper'
+            }`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <div className="relative h-20">
+        <motion.div
+          className="absolute left-0 top-1/2 size-6 -translate-y-1/2 rounded-full bg-accent"
+          animate={{ x: [0, 200, 0] }}
+          transition={{
+            duration: 1.5,
+            ease: presets[preset].curve,
+            repeat: Infinity,
+            repeatDelay: 0.5,
+          }}
+        />
+        <div className="absolute inset-0 flex items-end justify-center px-4">
+          <div className="flex gap-1 font-mono text-[9px] text-muted/50">
+            {presets[preset].curve.map((v, i) => (
+              <span key={i}>{v.toFixed(2)}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ThemeGlassDemo() {
+  const [glass, setGlass] = useState(false)
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-4">
+        <label className="flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={glass}
+            onChange={(e) => setGlass(e.target.checked)}
+            className="size-4 accent-accent rounded border-hairline"
+          />
+          <span className="font-mono text-xs text-muted">Glassmorphism</span>
+        </label>
+        <label className="flex items-center gap-2 cursor-pointer ml-auto">
+          <input
+            type="checkbox"
+            checked={theme === 'light'}
+            onChange={(e) => setTheme(e.target.checked ? 'light' : 'dark')}
+            className="size-4 accent-accent rounded border-hairline"
+          />
+          <span className="font-mono text-xs text-muted">Light Mode</span>
+        </label>
+      </div>
+      <div
+        className={`relative h-32 rounded-xl border transition-all duration-500 ${
+          glass ? 'border-accent/30 bg-ink/60 backdrop-blur-xl' : 'border-hairline bg-ink'
+        } ${theme === 'light' ? 'bg-white border-zinc-300' : ''}`}
+      >
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.div
+            className={`size-16 rounded-xl ${theme === 'light' ? 'bg-zinc-900' : 'bg-accent'}`}
+            animate={{ rotate: glass ? 360 : 0, scale: glass ? 1.1 : 1 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ResponsiveLayoutDemo() {
+  const [width, setWidth] = useState(1024)
+  const breakpoints = [
+    { name: 'Mobile', w: 390 },
+    { name: 'Tablet', w: 768 },
+    { name: 'Desktop', w: 1024 },
+    { name: 'Wide', w: 1440 },
+  ]
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-4">
+        <span className="font-mono text-[11px] text-muted w-20">{width}px</span>
+        <input
+          type="range"
+          min={320}
+          max={1920}
+          value={width}
+          onChange={(e) => setWidth(Number(e.target.value))}
+          className="flex-1 accent-accent h-1.5"
+        />
+      </div>
+      <div className="flex gap-2 overflow-x-auto pb-2">
+        {breakpoints.map((bp) => (
+          <button
+            key={bp.name}
+            onClick={() => setWidth(bp.w)}
+            className={`shrink-0 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-all ${
+              width === bp.w ? 'bg-accent text-ink' : 'border border-hairline text-muted hover:text-paper'
+            }`}
+          >
+            {bp.name}
+          </button>
+        ))}
+      </div>
+      <div className="relative h-24 overflow-hidden rounded-lg border border-hairline bg-ink">
+        <div
+          className="flex h-full items-center justify-center gap-2 transition-all duration-300 ease-[0.16,1,0.3,1]"
+          style={{ width: Math.min(width, 100) + '%' }}
+        >
+          <div className="h-12 w-12 sm:w-16 rounded-lg bg-accent/30 flex items-center justify-center">
+            <span className="font-mono text-[10px] text-accent">Sidebar</span>
+          </div>
+          <div className="flex-1 min-w-0 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+            <span className="font-mono text-[10px] text-muted">Content</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ScopeEstimatorDemo() {
+  const [features, setFeatures] = useState({
+    web: true,
+    mobile: false,
+    ai: false,
+    animations: false,
+  })
+
+  const basePrice = 400
+  const prices = { web: 0, mobile: 800, ai: 1200, animations: 400 }
+  const baseWeeks = 1
+  const weeks = { web: 0, mobile: 2, ai: 3, animations: 1 }
+
+  const totalPrice = basePrice + Object.entries(features).reduce(
+    (sum, [key, enabled]) => sum + (enabled ? prices[key as keyof typeof prices] : 0),
+    0
+  )
+  const totalWeeks = baseWeeks + Object.entries(features).reduce(
+    (sum, [key, enabled]) => sum + (enabled ? weeks[key as keyof typeof weeks] : 0),
+    0
+  )
+
+  const featureLabels = {
+    web: 'Web App (React/Next.js)',
+    mobile: 'Mobile App (React Native/Flutter)',
+    ai: 'AI Integration (Fine-tuning/RAG)',
+    animations: 'Custom Motion System',
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-3">
+        {Object.entries(features).map(([key, enabled]) => (
+          <label key={key} className="flex items-center gap-3 cursor-pointer group">
+            <input
+              type="checkbox"
+              checked={enabled}
+              onChange={(e) => setFeatures({ ...features, [key]: e.target.checked })}
+              className="size-4 accent-accent rounded border-hairline"
+            />
+            <span className="font-mono text-xs text-muted group-hover:text-paper transition-colors">
+              {featureLabels[key as keyof typeof featureLabels]}
+            </span>
+            <span className="ml-auto font-mono text-[10px] text-accent/70">
+              +${prices[key as keyof typeof prices]}
+            </span>
+          </label>
+        ))}
+      </div>
+      <div className="rounded-xl border border-hairline bg-ink/50 p-4">
+        <div className="flex justify-between text-sm">
+          <span className="text-muted">Estimated Timeline</span>
+          <span className="font-mono text-paper">{totalWeeks} weeks</span>
+        </div>
+        <div className="mt-2 flex justify-between text-lg">
+          <span className="font-medium text-paper">Total</span>
+          <span className="font-mono text-accent">${totalPrice}</span>
+        </div>
+        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/60">
+          50% upfront · 50% on delivery · Fixed scope
+        </p>
+      </div>
     </div>
   )
 }
@@ -421,6 +637,98 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Interactive Playground / Capabilities */}
+        <section id="playground" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-32">
+            <Reveal>
+              <SectionHeading
+                index="01B"
+                label="Capabilities"
+                title={
+                  <>
+                    Try the tools{' '}
+                    <span className="font-serif italic text-accent">I build with</span>
+                    .
+                  </>
+                }
+                description="Each card is a live demo of a core capability. Toggle, slide, and interact to see how the system behaves."
+              />
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {/* Motion Preset Playground */}
+                <article className="group relative overflow-hidden rounded-2xl border border-hairline bg-ink p-6 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-accent/10 text-accent shrink-0">
+                      <Zap size={18} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Interactive</p>
+                      <h3 className="text-lg font-medium text-paper">Motion Presets</h3>
+                    </div>
+                  </div>
+                  <MotionPresetDemo />
+                  <p className="mt-4 text-sm text-muted">
+                    Cubic-bezier presets used across the site. Drag to preview easing feel.
+                  </p>
+                </article>
+
+                {/* Theme / Glass Toggle */}
+                <article className="group relative overflow-hidden rounded-2xl border border-hairline bg-ink p-6 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-purple-500/10 text-purple-500 shrink-0">
+                      <Layers size={18} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Interactive</p>
+                      <h3 className="text-lg font-medium text-paper">Theme & Glass</h3>
+                    </div>
+                  </div>
+                  <ThemeGlassDemo />
+                  <p className="mt-4 text-sm text-muted">
+                    Live glassmorphism & theme toggle. Switch modes to see material response.
+                  </p>
+                </article>
+
+                {/* Responsive Layout Tester */}
+                <article className="group relative overflow-hidden rounded-2xl border border-hairline bg-ink p-6 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-green-500/10 text-green-500 shrink-0">
+                      <SlidersHorizontal size={18} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Interactive</p>
+                      <h3 className="text-lg font-medium text-paper">Layout Breakpoints</h3>
+                    </div>
+                  </div>
+                  <ResponsiveLayoutDemo />
+                  <p className="mt-4 text-sm text-muted">
+                    Resize viewport simulation. See how grid, type, and spacing adapt.
+                  </p>
+                </article>
+
+                {/* Project Scope Estimator */}
+                <article className="group relative overflow-hidden rounded-2xl border border-hairline bg-ink p-6 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500 shrink-0">
+                      <Cpu size={18} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Interactive</p>
+                      <h3 className="text-lg font-medium text-paper">Scope Estimator</h3>
+                    </div>
+                  </div>
+                  <ScopeEstimatorDemo />
+                  <p className="mt-4 text-sm text-muted">
+                    Toggle features to see timeline & price impact. Real scope math.
+                  </p>
+                </article>
+              </div>
+            </Reveal>
           </div>
         </section>
 
