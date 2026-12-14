@@ -702,9 +702,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Process */}
-        <section id="process" className="border-b border-hairline">
-          <div className="wrap py-20 lg:py-28">
+        {/* Process — Scroll-driven Timeline */}
+        <section id="process" className="border-b border-hairline overflow-hidden">
+          <div className="wrap py-20 lg:py-32">
             <Reveal>
               <SectionHeading
                 index="03"
@@ -714,20 +714,40 @@ export default function Home() {
               />
             </Reveal>
 
-            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {processSteps.map((step, index) => (
-                <Reveal key={step.title} delay={0.06 * index}>
-                  <div className="border-t border-hairline pt-6">
-                    <span className="font-serif text-4xl leading-none text-accent">
+            <div className="mt-20 relative">
+              {/* Vertical Progress Line */}
+              <div className="absolute left-[31px] top-4 bottom-4 w-px bg-hairline">
+                <motion.div
+                  className="absolute top-0 bottom-0 w-px bg-accent origin-top"
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 1.5, ease: "easeInOut" }}
+                />
+              </div>
+
+              <div className="space-y-16">
+                {processSteps.map((step, index) => (
+                  <motion.div
+                    key={step.title}
+                    className="relative pl-20"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ delay: index * 0.2 }}
+                  >
+                    <div className="absolute left-0 top-0 size-[64px] rounded-full border border-hairline bg-ink flex items-center justify-center font-serif text-2xl text-accent z-10 shadow-lg">
                       {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="mt-4 text-lg text-paper">{step.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {step.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+                    </div>
+                    <div className="pt-3">
+                      <h3 className="text-xl font-medium text-paper">{step.title}</h3>
+                      <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+                        {step.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
