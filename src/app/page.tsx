@@ -600,9 +600,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Services */}
+        {/* Services — Editorial Asymmetry Layout */}
         <section id="services" className="border-b border-hairline">
-          <div className="wrap py-20 lg:py-28">
+          <div className="wrap py-20 lg:py-32">
             <Reveal>
               <SectionHeading
                 index="02"
@@ -618,32 +618,85 @@ export default function Home() {
               />
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-                {services.map((service, index) => (
-                  <div
-                    key={service.title}
-                    className="group bg-ink p-7 transition-colors duration-300 hover:bg-ink-2"
-                  >
-                    <div className="flex items-start justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
-                        {String(index + 1).padStart(2, '0')}
+            <Reveal delay={0.1}>
+              <div className="mt-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:items-start">
+                {/* Primary Feature — Mobile Apps */}
+                <article className="relative overflow-hidden rounded-3xl border border-hairline bg-ink-2 p-7 sm:p-10 lg:p-12">
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent" />
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-6">
+                      <span className="chip border-accent/30 bg-accent/10 text-accent">
+                        <StatusDot /> Core
                       </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted/40 transition-colors duration-300 group-hover:text-accent"
-                        aria-hidden="true"
-                      />
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-muted">01</span>
                     </div>
-                    <h3 className="mt-10 text-lg text-paper">{service.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {service.description}
+                    <h2 className="text-3xl sm:text-4xl lg:text-[3.5rem] font-medium leading-[1.05] tracking-[-0.03em] text-paper max-w-xl">
+                      Mobile Apps
+                      <br />
+                      <span className="font-serif italic text-accent">that feel native</span>
+                    </h2>
+                    <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+                      iOS and Android from a single codebase. Native navigation, real offline support, and app-store-ready builds. No web-view compromises.
                     </p>
-                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      {service.deliverable}
-                    </p>
+                    <div className="mt-8 flex flex-wrap gap-2">
+                      {['React Native', 'Expo', 'Flutter', 'EAS Build'].map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-hairline px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted bg-ink"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-10 pt-8 border-t border-hairline flex items-center justify-between">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        Deliverable: App Store + Play Store builds
+                      </p>
+                      <a href="#contact" className="btn btn-accent text-sm">
+                        Start a mobile project
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
-                ))}
+                </article>
+
+                {/* Supporting Services — Editorial Stack */}
+                <div className="mt-10 lg:mt-0 space-y-5" role="list">
+                  {services.slice(1).map((service, index) => (
+                    <Reveal key={service.title} delay={0.06 * (index + 1)}>
+                      <article
+                        role="listitem"
+                        className="group relative overflow-hidden rounded-2xl border border-hairline bg-ink p-6 sm:p-7 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2"
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-r from-accent/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="relative z-10 flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-3">
+                              <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
+                                {String(index + 2).padStart(2, '0')}
+                              </span>
+                              <span className="chip">{service.title.split(' ')[0]}</span>
+                            </div>
+                            <h3 className="text-lg font-medium text-paper group-hover:text-accent transition-colors">
+                              {service.title}
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-2">
+                              {service.description}
+                            </p>
+                            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/70">
+                              {service.deliverable}
+                            </p>
+                          </div>
+                          <ArrowUpRight
+                            size={15}
+                            className="text-muted/40 group-hover:text-accent transition-colors shrink-0 mt-1"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
               </div>
             </Reveal>
           </div>
