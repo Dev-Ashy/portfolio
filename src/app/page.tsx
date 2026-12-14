@@ -817,9 +817,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact">
-          <div className="wrap py-20 lg:py-28">
+        {/* Contact — Living Contact Surface */}
+        <section id="contact" className="border-b border-hairline">
+          <div className="wrap py-20 lg:py-32">
             <div className="grid gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
               <div>
                 <Reveal>
@@ -838,159 +838,89 @@ export default function Home() {
                 </Reveal>
 
                 <Reveal delay={0.08}>
-                  <div className="mt-10 space-y-1">
+                  <div className="mt-10 space-y-3">
+                    {/* Email — Primary */}
                     <a
                       href={`mailto:${EMAIL}`}
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                      className="group relative flex items-center gap-4 rounded-xl border border-hairline bg-ink p-4 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2"
                     >
-                      <span className="flex items-center gap-3">
-                        <Mail size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">{EMAIL}</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-accent/10 text-accent shrink-0">
+                        <Mail size={18} aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Primary</p>
+                        <p className="mt-1 text-sm text-paper truncate">{EMAIL}</p>
+                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/60">Replies within 24h on weekdays</p>
+                      </div>
+                      <ArrowUpRight size={15} className="text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
                     </a>
+
+                    {/* WhatsApp — Fastest */}
                     <a
                       href="https://wa.me/2349041059110"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                      className="group relative flex items-center gap-4 rounded-xl border border-hairline bg-ink p-4 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2"
                     >
-                      <span className="flex items-center gap-3">
-                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">+234 904 105 9110</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-green-500/10 text-green-500 shrink-0">
+                        <MessageCircle size={18} aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Fastest</p>
+                        <p className="mt-1 text-sm text-paper">+234 904 105 9110</p>
+                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/60">Direct message — fastest response</p>
+                      </div>
+                      <ArrowUpRight size={15} className="text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
                     </a>
-                    <a
-                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Youtube size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">YouTube</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <a
-                      href="https://www.instagram.com/dev_ashy/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Instagram size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">Instagram</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <a
-                      href="https://linkedin.com/in/dev-ashy-369bbb416"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Linkedin size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">LinkedIn</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <a
-                      href="https://reddit.com/user/Dev_Ashy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
-                    >
-                      <span className="flex items-center gap-3">
-                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">Reddit</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <a
-                      href="https://snapchat.com/add/dev-ashy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
-                    >
-                      <span className="flex items-center gap-3">
-                        <MessageCircle size={16} className="text-accent" aria-hidden="true" />
-                        <span className="text-sm text-paper">Snapchat</span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
-                    </a>
+
+                    {/* GitHub — Code */}
                     <a
                       href={GITHUB}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                      className="group relative flex items-center gap-4 rounded-xl border border-hairline bg-ink p-4 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2"
                     >
-                      <span className="flex items-center gap-3">
-                        <Github
-                          size={16}
-                          className="text-accent"
-                          aria-hidden="true"
-                        />
-                        <span className="text-sm text-paper">
-                          github.com/Dev-Ashy
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-purple-500/10 text-purple-500 shrink-0">
+                        <Github size={18} aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Code</p>
+                        <p className="mt-1 text-sm text-paper">github.com/Dev-Ashy</p>
+                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/60">24-project build log + repos</p>
+                      </div>
+                      <ArrowUpRight size={15} className="text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
                     </a>
+
+                    {/* YouTube — Build in Public */}
                     <a
-                      href="https://portfolio-fawn-three-26.vercel.app"
-                      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:border-accent/40"
+                      href="https://www.youtube.com/channel/UCzZ1ZLLO6-oII5_9OsWIDHg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center gap-4 rounded-xl border border-hairline bg-ink p-4 transition-all duration-300 hover:border-accent/40 hover:bg-ink-2"
                     >
-                      <span className="flex items-center gap-3">
-                        <Sparkles
-                          size={16}
-                          className="text-accent"
-                          aria-hidden="true"
-                        />
-                        <span className="text-sm text-paper">
-                          Live portfolio
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-muted transition-colors group-hover:text-accent"
-                        aria-hidden="true"
-                      />
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-red-500/10 text-red-500 shrink-0">
+                        <Youtube size={18} aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Build Log</p>
+                        <p className="mt-1 text-sm text-paper">YouTube Channel</p>
+                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/60">Ships, breakdowns, decisions</p>
+                      </div>
+                      <ArrowUpRight size={15} className="text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
                     </a>
+
+                    {/* Availability Status */}
+                    <div className="mt-6 rounded-xl border border-accent/30 bg-accent/5 p-4">
+                      <div className="flex items-center gap-3">
+                        <span className="relative flex size-2.5">
+                          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                          <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                          Currently accepting 2 projects for Q1 2026
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </Reveal>
 
