@@ -752,81 +752,68 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pricing */}
+        {/* Pricing — Tiered Anchoring */}
         <section id="pricing" className="border-b border-hairline">
-          <div className="wrap py-20 lg:py-28">
+          <div className="wrap py-20 lg:py-32">
             <Reveal>
               <SectionHeading
                 index="04"
                 label="Pricing"
-                title="Simple, honest pricing."
-                description="Fixed scope, fixed price. Half up front, half on delivery."
+                title={
+                  <>
+                    Fixed scope,{' '}
+                    <span className="font-serif italic text-accent">
+                      fixed price
+                    </span>
+                    .
+                  </>
+                }
+                description="Transparency is part of the build. You pay half to start, half on delivery."
               />
             </Reveal>
 
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <div className="mt-16 grid gap-6 lg:grid-cols-3 items-stretch">
               {plans.map((plan, index) => (
                 <Reveal key={plan.name} delay={0.06 * index}>
                   <div
-                    className={`relative flex h-full flex-col rounded-2xl border p-7 ${
+                    className={`relative flex h-full flex-col rounded-3xl border p-8 sm:p-10 transition-all duration-300 ${
                       plan.highlight
-                        ? 'border-accent/45 bg-accent/[0.045]'
-                        : 'border-hairline bg-ink-2'
+                        ? 'border-accent/45 bg-ink-2 shadow-2xl shadow-accent/5'
+                        : 'border-hairline bg-ink'
                     }`}
                   >
-                    {plan.highlight ? (
-                      <span className="absolute right-6 top-6 rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
-                        Best value
-                      </span>
-                    ) : null}
-
-                    <h3 className="text-sm font-medium text-paper">{plan.name}</h3>
-                    <p className="mt-1 text-xs text-muted">{plan.subtitle}</p>
-
-                    <div className="mt-6 flex items-baseline gap-2">
-                      <span className="text-3xl tracking-[-0.02em] text-paper">
-                        {plan.price}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                        {plan.cadence}
-                      </span>
+                    {plan.highlight && (
+                      <div className="absolute -top-3.5 left-8 rounded-full bg-accent px-4 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-ink font-bold">
+                        Most common
+                      </div>
+                    )}
+                    <div className="flex-1">
+                      <h3 className={`text-base font-medium ${plan.highlight ? 'text-paper' : 'text-paper/80'}`}>{plan.name}</h3>
+                      <div className="mt-6 flex items-baseline gap-2">
+                        <span className="text-4xl tracking-[-0.03em] text-paper">
+                          {plan.price}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                          {plan.cadence}
+                        </span>
+                      </div>
+                      <p className="mt-4 text-sm text-muted">{plan.subtitle}</p>
+                      <ul className="mt-8 space-y-4">
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-center gap-3 text-sm text-muted">
+                            <Check size={14} className="text-accent" aria-hidden="true" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <ul className="mt-7 flex-1 space-y-3">
-                      {plan.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex items-start gap-2.5 text-sm text-muted"
-                        >
-                          <Check
-                            size={14}
-                            className="mt-0.5 shrink-0 text-accent"
-                            aria-hidden="true"
-                          />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <a
-                      href="#contact"
-                      className={`btn mt-8 w-full ${
-                        plan.highlight ? 'btn-accent' : 'btn-ghost'
-                      }`}
-                    >
-                      Get started
+                    <a href="#contact" className={`btn mt-10 w-full ${plan.highlight ? 'btn-accent' : 'btn-ghost'}`}>
+                      Select {plan.name}
                     </a>
                   </div>
                 </Reveal>
               ))}
             </div>
-
-            <Reveal delay={0.1}>
-              <p className="mt-8 text-xs leading-relaxed text-muted">
-                Prices are starting points, not ceilings. If your scope needs
-                something different, I will quote it before anything starts.
-              </p>
-            </Reveal>
           </div>
         </section>
 
