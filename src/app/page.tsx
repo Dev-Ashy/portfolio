@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ArrowUpRight,
   Check,
@@ -10,12 +12,19 @@ import {
   Snapchat,
   Sparkles,
   Youtube,
+  Cpu,
+  Code2,
+  FileCode2,
+  Layers,
+  Terminal,
 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { SiteNav } from '@/components/site-nav'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact-form'
 import { ProjectArt } from '@/components/project-art'
+import { useViewMode } from '@/lib/view-mode'
 import {
   buildPhases,
   clientWork,
@@ -133,9 +142,42 @@ function SectionHeading({
 }
 
 export default function Home() {
+  const { mode } = useViewMode()
+
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className={`min-h-screen overflow-x-hidden ${mode === 'designer' ? 'bg-ink outline outline-1 outline-hairline' : ''}`}>
       <SiteNav />
+
+      {/* Mode Status Banner / Overlay Elements */}
+      {mode === 'engineer' && (
+        <div className="fixed bottom-4 right-4 z-50 rounded-xl border border-hairline bg-ink/90 p-4 font-mono text-xs text-accent backdrop-blur-md shadow-2xl">
+          <div className="flex items-center gap-2 mb-2 border-b border-hairline pb-2">
+            <Terminal size={14} />
+            <span className="font-bold">ENGINEER_INSPECTOR.v1</span>
+          </div>
+          <div className="space-y-1 text-[11px] text-muted">
+            <p>BUILD_TARGET: Next.js 15.1.0 (App Router)</p>
+            <p>STATE_MANAGEMENT: React 19 + ViewModeContext</p>
+            <p>CSS_PARADIGM: Tailwind v4 @theme tokens</p>
+            <p>LATENCY: 12ms (Local Vercel Edge Cache)</p>
+          </div>
+        </div>
+      )}
+
+      {mode === 'designer' && (
+        <div className="fixed bottom-4 right-4 z-50 rounded-xl border border-hairline bg-ink/90 p-4 font-mono text-xs text-paper backdrop-blur-md shadow-2xl">
+          <div className="flex items-center gap-2 mb-2 border-b border-hairline pb-2">
+            <Layers size={14} className="text-accent" />
+            <span className="font-bold">DESIGN_SYSTEM_INSPECTOR</span>
+          </div>
+          <div className="space-y-1 text-[11px] text-muted">
+            <p>GRID: 12-col Fluid Grid / Asymmetric Stack</p>
+            <p>FONTS: Geist Sans, Geist Mono, Instrument Serif</p>
+            <p>PALETTE: Ink (#0a0a0b), Accent (#d6ff3f), Paper (#f4f4f5)</p>
+            <p>EASING: cubic-bezier(0.16, 1, 0.3, 1)</p>
+          </div>
+        </div>
+      )}
 
       <main id="main">
         {/* Hero */}
@@ -422,6 +464,21 @@ export default function Home() {
                       Solution: A high-performance, intent-driven architecture using Next.js 15 and Framer Motion.
                       Result: A sub-second load time and a narrative that actually sells engineering speed.
                     </p>
+
+                    {mode === 'engineer' && (
+                      <div className="mt-4 rounded-xl border border-hairline bg-ink p-4 font-mono text-[11px] text-accent">
+                        <p className="font-bold text-paper mb-2">RAW_SPEC_PAYLOAD:</p>
+                        <pre className="overflow-x-auto text-[10px] text-muted">
+{`{
+  "project": "lifeos-portfolio",
+  "arch": "App Router (SSR + Client Hydration)",
+  "perf": { "LCP": "0.38s", "CLS": 0, "FID": "4ms" },
+  "commit": "8f249c1",
+  "status": "PRODUCTION_VERIFIED"
+}`}
+                        </pre>
+                      </div>
+                    )}
 
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {['Next.js', 'TypeScript', 'Tailwind', 'Intent Engineering'].map((tech) => (

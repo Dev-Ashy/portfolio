@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X, Terminal, Sparkles, Layout } from 'lucide-react'
+import { useViewMode } from '@/lib/view-mode'
 
 const LINKS = [
   { href: '#work', label: 'Work' },
@@ -12,6 +13,7 @@ const LINKS = [
 ]
 
 export function SiteNav() {
+  const { mode, setMode } = useViewMode()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -74,6 +76,24 @@ export function SiteNav() {
           </div>
 
           <div className="flex items-center gap-2">
+            <div className="mr-2 flex items-center rounded-full border border-hairline bg-ink/50 p-1">
+              {[
+                { id: 'founder', icon: Sparkles },
+                { id: 'engineer', icon: Terminal },
+                { id: 'designer', icon: Layout },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setMode(m.id as any)}
+                  className={`flex size-7 items-center justify-center rounded-full transition-all ${
+                    mode === m.id ? 'bg-accent text-ink' : 'text-muted hover:text-paper'
+                  }`}
+                  aria-label={`Switch to ${m.id} mode`}
+                >
+                  <m.icon size={14} />
+                </button>
+              ))}
+            </div>
             <a
               href="#contact"
               className="btn btn-accent hidden h-9 px-4 text-[13px] sm:inline-flex"

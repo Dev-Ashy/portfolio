@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { ViewModeProvider } from '@/lib/view-mode'
 import './globals.css'
 
 const geistSans = Geist({
@@ -154,7 +155,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <ViewModeProvider>
+          {children}
+        </ViewModeProvider>
       </body>
     </html>
   )
