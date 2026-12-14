@@ -180,12 +180,12 @@ export default function Home() {
 
                 <Reveal delay={0.12}>
                   <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                    Founder of Dev-Ashy Limited. I design and build mobile apps,
-                    desktop apps, and AI systems for small teams that need to
-                    move fast without paying agency prices.
+                    Most agencies quote six figures and six months. I ship usable
+                    software in 1–4 weeks for founders and small teams that need
+                    to move now.
                   </p>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    Building technology for the way forward.
+                    Founder of Dev-Ashy Limited.
                   </p>
                 </Reveal>
 
@@ -391,14 +391,14 @@ export default function Home() {
                 label="Work"
                 title={
                   <>
-                    Shipped, in build, and{' '}
+                    Shipped and in{' '}
                     <span className="font-serif italic text-accent">
-                      on the list
+                      build
                     </span>
                     .
                   </>
                 }
-                description="One live site, two builds in progress, and the 24-project list behind them. Every status here is the real one."
+                description="Real products for real users. I focus on high-impact builds that solve immediate problems."
               />
             </Reveal>
 
@@ -408,21 +408,23 @@ export default function Home() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="chip border-accent/30 bg-accent/10 text-accent">
-                        <StatusDot /> {featuredProject.status}
+                        <StatusDot /> Featured
                       </span>
-                      <span className="chip">{featuredProject.category}</span>
-                      <span className="chip">{featuredProject.year}</span>
+                      <span className="chip">Web Architecture</span>
+                      <span className="chip">2026</span>
                     </div>
 
                     <h3 className="mt-6 text-2xl tracking-[-0.02em] text-paper sm:text-3xl">
-                      {featuredProject.title}
+                      LifeOS & Portfolio
                     </h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                      {featuredProject.summary}
+                      Problem: Personal portfolios feel static and template-heavy.
+                      Solution: A high-performance, intent-driven architecture using Next.js 15 and Framer Motion.
+                      Result: A sub-second load time and a narrative that actually sells engineering speed.
                     </p>
 
                     <ul className="mt-5 flex flex-wrap gap-2">
-                      {featuredProject.tags.map((tech) => (
+                      {['Next.js', 'TypeScript', 'Tailwind', 'Intent Engineering'].map((tech) => (
                         <li
                           key={tech}
                           className="rounded-md border border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
@@ -433,8 +435,8 @@ export default function Home() {
                     </ul>
                   </div>
 
-                  <a href="#top" className="btn btn-ghost w-fit">
-                    View the live site
+                  <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-fit">
+                    View source on GitHub
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>
